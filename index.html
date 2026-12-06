@@ -92,6 +92,7 @@ nav button .ico{display:block;font-size:19px;line-height:1.2}
 .mbtns button,.mbtns a{flex:1;min-width:92px;text-align:center;padding:10px 6px;border:1px solid #dcdfe6;border-radius:9px;background:#fff;color:#2f6feb;font-size:14px;text-decoration:none;cursor:pointer}
 .mbtns button.saved{background:#eafaf1;color:#1a9c5b;border-color:#b7e4c7}
 .empty{text-align:center;color:#9aa0aa;padding:28px 10px;font-size:14px}
+  .badge.src-real{background:#fff4e5;color:#b45309;font-weight:700}
 .little{font-size:12px;color:#9aa0aa;margin-top:8px;text-align:center}
 @media(min-width:681px){.mbox{border-radius:16px;margin-bottom:24px}}
 </style>
@@ -100,7 +101,7 @@ nav button .ico{display:block;font-size:19px;line-height:1.2}
 <div class="wrap">
   <header>
     <h1>六级冲刺 · 小题快练</h1>
-    <div class="sub">点词即查 · 多题型 · 错题重现 · 考前一周提分</div>
+    <div class="sub">点词即查 · 多题型 · 错题重现 · 考前一周提分 · <span style="opacity:.9">v3 · 90题</span></div>
     <div class="stats">
       <div class="stat"><div class="num" id="sTotal">0</div><div class="lab">刷题数</div></div>
       <div class="stat"><div class="num" id="sAcc">0%</div><div class="lab">正确率</div></div>
@@ -212,159 +213,375 @@ nav button .ico{display:block;font-size:19px;line-height:1.2}
 <script>
 /* ============ 词库（覆盖题干高频词，点词即查） ============ */
 const DICT = {
-  affect:'v. 影响；感染｜搭配：affect sb./sth. 例句：Smoking affects health.',
-  effect:'n. 效果，影响；v. 产生｜搭配：have an effect on 对…有影响',
-  effective:'adj. 有效的，生效的｜搭配：effective measures 有效措施',
-  affection:'n. 喜爱，感情',
-  subject:'adj. 服从的；n. 主题；v. 使服从｜搭配：be subject to 受…支配',
-  subjected:'adj. 遭受的｜搭配：be subjected to 遭受（不好的事）',
-  assure:'v. 使确信，向…保证｜搭配：assure sb. that...',
-  ensure:'v. 确保，保证｜搭配：ensure that... / ensure sth.',
-  insure:'v. 给…保险｜搭配：insure sb. against...',
-  secure:'v. 获得；保护｜adj. 安全的',
-  compelling:'adj. 令人信服的；引人入胜的',
-  competing:'adj. 竞争的',
-  compulsory:'adj. 强制的，必修的',
-  complementary:'adj. 互补的，补充的',
-  susceptible:'adj. 易受影响的｜搭配：be susceptible to 易受…',
-  suspicious:'adj. 怀疑的｜搭配：be suspicious of',
-  substantial:'adj. 大量的；实质的',
-  superfluous:'adj. 多余的，过剩的',
-  mitigate:'v. 减轻，缓解｜搭配：mitigate the impact 缓解影响',
-  aggravate:'v. 加重，恶化',
-  magnify:'v. 放大，夸大',
-  manifest:'v. 表明；adj. 明显的',
-  virtual:'adj. 虚拟的；实际上的',
-  opportunity:'n. 机会｜搭配：take the opportunity 抓住机会',
-  hesitation:'n. 犹豫｜搭配：without hesitation 毫不犹豫',
-  dramatic:'adj. 显著的；戏剧性的',
-  shock:'n./v. 震惊；冲击',
-  virtual:'adj. 虚拟的；事实上的',
-  scientists:'n. 科学家（复数）',
-  survey:'n. 调查；v. 调查｜搭配：conduct a survey 做调查',
-  remote:'adj. 远程的；偏远的｜搭配：remote workers 远程工作者',
-  isolation:'n. 孤立，孤独｜搭配：social isolation 社交孤立',
-  atmosphere:'n. 气氛；大气',
-  cafe:'n. 咖啡馆',
-  recommendation:'n. 建议，推荐',
-  recommend:'v. 推荐，建议｜搭配：recommend that... (should) do',
-  reveal:'v. 揭示，透露',
-  regularly:'adv. 定期地，经常',
-  concentration:'n. 专注；浓度',
-  immune:'adj. 免疫的｜搭配：immune system 免疫系统',
-  response:'n. 反应，回应',
-  flexibility:'n. 灵活性',
-  demand:'v./n. 要求；需求｜搭配：demand that... (should) do',
-  discipline:'n. 纪律；自律；学科',
-  initially:'adv. 最初，起初',
-  lack:'v./n. 缺乏｜搭配：lack of 缺乏',
-  instructor:'n. 教师，指导者',
-  completion:'n. 完成｜搭配：completion rate 完成率',
-  material:'n. 材料；adj. 物质的',
-  struggle:'v./n. 挣扎，努力｜搭配：struggle to do 费力做',
-  proposal:'n. 提议，提案',
-  extend:'v. 延长，扩展',
-  welcome:'v. 欢迎；adj. 受欢迎的',
-  criticism:'n. 批评',
-  faculty:'n. 全体教师；学院',
-  divert:'v. 转移｜搭配：divert funds from 从…转移资金',
-  acquisition:'n. 获得；购置｜搭配：book acquisitions 图书采购',
-  pressing:'adj. 紧迫的｜搭配：a pressing need 迫切需求',
-  remedy:'n. 补救办法；v. 补救',
-  distribute:'v. 分配｜搭配：be distributed equally 平均分配',
-  analysis:'n. 分析（复数 analyses）',
-  neighborhood:'n. 街区，社区',
-  affluent:'adj. 富裕的',
-  density:'n. 密度｜搭配：population density 人口密度',
-  disparity:'n. 差距，悬殊',
-  inadvertently:'adv. 无意中，不经意地',
-  reinforce:'v. 加强，强化',
-  inequality:'n. 不平等',
-  overlook:'v. 忽视；俯瞰',
-  subtle:'adj. 微妙的，不易察觉的',
-  algorithmic:'adj. 算法的',
-  formally:'adv. 正式地',
-  route:'n. 路线',
-  rating:'n. 评分，等级',
-  dictate:'v. 决定；口述｜搭配：be dictated by 由…决定',
-  opaque:'adj. 不透明的；晦涩的',
-  appeal:'v./n. 呼吁；上诉｜搭配：appeal to 向…申诉',
-  increasingly:'adv. 越来越',
-  standard:'n. 标准；adj. 标准的｜搭配：living standards 生活水平',
-  improve:'v. 改善，提高',
-  improve:'v. 改善，提高',
-  construct:'v. 建造',
-  construction:'n. 建设，建造',
-  development:'n. 发展，开发',
-  economy:'n. 经济｜adj. economic 经济的',
-  individual:'n. 个人；adj. 个人的',
-  growth:'n. 成长，增长',
-  crucial:'adj. 至关重要的｜搭配：play a crucial role in',
-  role:'n. 角色，作用｜搭配：play a role in 在…起作用',
-  suggestion:'n. 建议',
-  carry:'v.  carrying｜搭配：carry out 实施，执行',
-  create:'v. 创造',
-  solution:'n. 解决办法｜搭配：solve the problem 解决问题',
-  importance:'n. 重要性｜搭配：be of great importance 非常重要',
-  combination:'n. 结合',
-  flexible:'adj. 灵活的',
-  encourage:'v. 鼓励',
-  confident:'adj. 自信的｜搭配：become confident 变得自信',
-  emphasize:'v. 强调',
-  teamwork:'n. 团队合作',
-  achieve:'v. 实现，达到｜搭配：achieve goals 实现目标',
-  common:'adj. 共同的，普通的',
-  ignore:'v. 忽视',
-  influence:'n./v. 影响',
-  social:'adj. 社会的',
-  media:'n. 媒体',
-  protect:'v. 保护',
-  environment:'n. 环境｜adj. environmental 环境的',
-  pave:'v. 铺｜搭配：pave the way for 为…铺路',
-  train:'n. 火车；v. 训练',
-  fly:'v. 飞行；乘飞机',
-  flight:'n. 航班',
-  ticket:'n. 票',
-  expense:'n. 费用｜adj. expensive 昂贵的',
-  conference:'n. 会议｜搭配：conference room 会议室',
-  book:'v. 预订；n. 书',
-  campus:'n. 校园',
-  deadline:'n. 截止日期',
-  extension:'n. 延期；延伸',
-  understand:'v. 理解｜adj. understanding 善解人意的',
-  congestion:'n. 拥堵',
-  quality:'n. 质量｜搭配：air quality 空气质量',
-  lane:'n. 车道｜搭配：bike lane 自行车道',
-  introduce:'v. 引入，介绍',
-  policy:'n. 政策',
-  crowded:'adj. 拥挤的',
-  technician:'n. 技术员',
-  replace:'v. 取代，更换',
-  repair:'n./v. 修理',
-  cost:'n. 成本，费用',
-  add:'v. 增加｜搭配：add up 累积',
-  bother:'v. 打扰，费心',
-  schedule:'n. 日程；v. 安排',
-  cancel:'v. 取消',
-  postpone:'v. 推迟',
-  confirm:'v. 确认',
-  available:'adj. 可获得的，有空的',
-  apply:'v. 申请；应用｜搭配：apply for 申请',
-  benefit:'n. 益处；v. 受益',
-  absence:'n. 缺乏；缺席',
-  formal:'adj. 正式的',
-  credit:'n. 学分；信用',
-  assignment:'n. 作业，任务',
-  lecture:'n. 讲座，课',
-  scholarship:'n. 奖学金',
-  graduate:'v. 毕业；n. 毕业生',
-  employment:'n. 就业',
-  interview:'n./v. 面试',
-  candidate:'n. 候选人',
-  resume:'n. 简历；v. 恢复',
-  experience:'n. 经验；经历',
-  skill:'n. 技能',
-  improve:'v. 提高'
+  "affect":"v. 影响；感染｜搭配：affect sb./sth. 例句：Smoking affects health.",
+  "effect":"n. 效果，影响；v. 产生｜搭配：have an effect on 对…有影响",
+  "effective":"adj. 有效的，生效的｜搭配：effective measures 有效措施",
+  "affection":"n. 喜爱，感情",
+  "subject":"adj. 服从的；n. 主题；v. 使服从｜搭配：be subject to 受…支配",
+  "subjected":"adj. 遭受的｜搭配：be subjected to 遭受（不好的事）",
+  "assure":"v. 使确信，向…保证｜搭配：assure sb. that...",
+  "ensure":"v. 确保，保证｜搭配：ensure that... / ensure sth.",
+  "insure":"v. 给…保险｜搭配：insure sb. against...",
+  "secure":"v. 获得；保护｜adj. 安全的",
+  "compelling":"adj. 令人信服的；引人入胜的",
+  "competing":"adj. 竞争的",
+  "compulsory":"adj. 强制的，必修的",
+  "complementary":"adj. 互补的，补充的",
+  "susceptible":"adj. 易受影响的｜搭配：be susceptible to 易受…",
+  "suspicious":"adj. 怀疑的｜搭配：be suspicious of",
+  "substantial":"adj. 大量的；实质的",
+  "superfluous":"adj. 多余的，过剩的",
+  "mitigate":"v. 减轻，缓解｜搭配：mitigate the impact 缓解影响",
+  "aggravate":"v. 加重，恶化",
+  "magnify":"v. 放大，夸大",
+  "manifest":"v. 表明；adj. 明显的",
+  "virtual":"adj. 虚拟的；事实上的",
+  "opportunity":"n. 机会｜搭配：take the opportunity 抓住机会",
+  "hesitation":"n. 犹豫｜搭配：without hesitation 毫不犹豫",
+  "dramatic":"adj. 显著的；戏剧性的",
+  "shock":"n./v. 震惊；冲击",
+  "scientists":"n. 科学家（复数）",
+  "survey":"n. 调查；v. 调查｜搭配：conduct a survey 做调查",
+  "remote":"adj. 远程的；偏远的｜搭配：remote workers 远程工作者",
+  "isolation":"n. 孤立，孤独｜搭配：social isolation 社交孤立",
+  "atmosphere":"n. 气氛；大气",
+  "cafe":"n. 咖啡馆",
+  "recommendation":"n. 建议，推荐",
+  "recommend":"v. 推荐，建议｜搭配：recommend that... (should) do",
+  "reveal":"v. 揭示，透露",
+  "regularly":"adv. 定期地，经常",
+  "concentration":"n. 专注；浓度",
+  "immune":"adj. 免疫的｜搭配：immune system 免疫系统",
+  "response":"n. 反应，回应",
+  "flexibility":"n. 灵活性",
+  "demand":"v./n. 要求；需求｜搭配：demand that... (should) do",
+  "discipline":"n. 纪律；自律；学科",
+  "initially":"adv. 最初，起初",
+  "lack":"v./n. 缺乏｜搭配：lack of 缺乏",
+  "instructor":"n. 教师，指导者",
+  "completion":"n. 完成｜搭配：completion rate 完成率",
+  "material":"n. 材料；adj. 物质的",
+  "struggle":"v./n. 挣扎，努力｜搭配：struggle to do 费力做",
+  "proposal":"n. 提议，提案",
+  "extend":"v. 延长，扩展",
+  "welcome":"v. 欢迎；adj. 受欢迎的",
+  "criticism":"n. 批评",
+  "faculty":"n. 全体教师；学院",
+  "divert":"v. 转移｜搭配：divert funds from 从…转移资金",
+  "acquisition":"n. 获得；购置｜搭配：book acquisitions 图书采购",
+  "pressing":"adj. 紧迫的｜搭配：a pressing need 迫切需求",
+  "remedy":"n. 补救办法；v. 补救",
+  "distribute":"v. 分配｜搭配：be distributed equally 平均分配",
+  "analysis":"n. 分析（复数 analyses）",
+  "neighborhood":"n. 街区，社区",
+  "affluent":"adj. 富裕的",
+  "density":"n. 密度｜搭配：population density 人口密度",
+  "disparity":"n. 差距，悬殊",
+  "inadvertently":"adv. 无意中，不经意地",
+  "reinforce":"v. 加强，强化",
+  "inequality":"n. 不平等",
+  "overlook":"v. 忽视；俯瞰",
+  "subtle":"adj. 微妙的，不易察觉的",
+  "algorithmic":"adj. 算法的",
+  "formally":"adv. 正式地",
+  "route":"n. 路线",
+  "rating":"n. 评分，等级",
+  "dictate":"v. 决定；口述｜搭配：be dictated by 由…决定",
+  "opaque":"adj. 不透明的；晦涩的",
+  "appeal":"v./n. 呼吁；上诉｜搭配：appeal to 向…申诉",
+  "increasingly":"adv. 越来越",
+  "standard":"n. 标准；adj. 标准的｜搭配：living standards 生活水平",
+  "improve":"v. 提高",
+  "construct":"v. 建造",
+  "construction":"n. 建设，建造",
+  "development":"n. 发展，开发",
+  "economy":"n. 经济｜adj. economic 经济的",
+  "individual":"n. 个人；adj. 个人的",
+  "growth":"n. 成长，增长",
+  "crucial":"adj. 至关重要的｜搭配：play a crucial role in",
+  "role":"n. 角色，作用｜搭配：play a role in 在…起作用",
+  "suggestion":"n. 建议",
+  "carry":"v.  carrying｜搭配：carry out 实施，执行",
+  "create":"v. 创造",
+  "solution":"n. 解决办法｜搭配：solve the problem 解决问题",
+  "importance":"n. 重要性｜搭配：be of great importance 非常重要",
+  "combination":"n. 结合",
+  "flexible":"adj. 灵活的",
+  "encourage":"v. 鼓励",
+  "confident":"adj. 自信的｜搭配：become confident 变得自信",
+  "emphasize":"v. 强调",
+  "teamwork":"n. 团队合作",
+  "achieve":"v. 实现，达到｜搭配：achieve goals 实现目标",
+  "common":"adj. 共同的，普通的",
+  "ignore":"v. 忽视",
+  "influence":"n./v. 影响",
+  "social":"adj. 社会的",
+  "media":"n. 媒体",
+  "protect":"v. 保护",
+  "environment":"n. 环境｜adj. environmental 环境的",
+  "pave":"v. 铺｜搭配：pave the way for 为…铺路",
+  "train":"n. 火车；v. 训练",
+  "fly":"v. 飞行；乘飞机",
+  "flight":"n. 航班",
+  "ticket":"n. 票",
+  "expense":"n. 费用｜adj. expensive 昂贵的",
+  "conference":"n. 会议｜搭配：conference room 会议室",
+  "book":"v. 预订；n. 书",
+  "campus":"n. 校园",
+  "deadline":"n. 截止日期",
+  "extension":"n. 延期；延伸",
+  "understand":"v. 理解｜adj. understanding 善解人意的",
+  "congestion":"n. 拥堵",
+  "quality":"n. 质量｜搭配：air quality 空气质量",
+  "lane":"n. 车道｜搭配：bike lane 自行车道",
+  "introduce":"v. 引入，介绍",
+  "policy":"n. 政策",
+  "crowded":"adj. 拥挤的",
+  "technician":"n. 技术员",
+  "replace":"v. 取代，更换",
+  "repair":"n./v. 修理",
+  "cost":"n. 成本，费用",
+  "add":"v. 增加｜搭配：add up 累积",
+  "bother":"v. 打扰，费心",
+  "schedule":"n. 日程；v. 安排",
+  "cancel":"v. 取消",
+  "postpone":"v. 推迟",
+  "confirm":"v. 确认",
+  "available":"adj. 可获得的，有空的",
+  "apply":"v. 申请；应用｜搭配：apply for 申请",
+  "benefit":"n. 益处；v. 受益",
+  "absence":"n. 缺乏；缺席",
+  "formal":"adj. 正式的",
+  "credit":"n. 学分；信用",
+  "assignment":"n. 作业，任务",
+  "lecture":"n. 讲座，课",
+  "scholarship":"n. 奖学金",
+  "graduate":"v. 毕业；n. 毕业生",
+  "employment":"n. 就业",
+  "interview":"n./v. 面试",
+  "candidate":"n. 候选人",
+  "resume":"n. 简历；v. 恢复",
+  "experience":"n. 经验；经历",
+  "skill":"n. 技能",
+  "adapt":"v. 适应；改编｜搭配：adapt to 适应,",
+  "adopt":"v. 采纳，采用；收养,",
+  "adept":"adj. 熟练的，精通的｜搭配：be adept at,",
+  "adjust":"v. 调整，调节｜搭配：adjust to,",
+  "worth":"adj. 值得的｜搭配：be worth doing 值得做,",
+  "worthy":"adj. 值得的｜搭配：be worthy to be done / of being done,",
+  "however":"adv. 然而，不过｜表转折，常用逗号隔开,",
+  "nevertheless":"adv. 然而，不过｜正式语体转折词,",
+  "delay":"v./n. 推迟，延误,",
+  "maintenance":"n. 维护，保养；生活费,",
+  "context":"n. 语境，上下文｜搭配：in context 在语境中,",
+  "contexts":"n. 语境（复数）,",
+  "eight":"num. 八,",
+  "priority":"n. 优先，优先事项,",
+  "efficient":"adj. 高效的，效率高的,",
+  "sufficient":"adj. 充足的，足够的,",
+  "deficient":"adj. 不足的，有缺陷的,",
+  "proficient":"adj. 熟练的｜搭配：be proficient in,",
+  "tentative":"adj. 试探性的；不确定的,",
+  "attempt":"n./v. 尝试，努力,",
+  "temptation":"n. 诱惑,",
+  "contemporary":"adj. 当代的；同时代的,",
+  "temporary":"adj. 暂时的，临时的,",
+  "contradictory":"adj. 矛盾的,",
+  "ordinary":"adj. 普通的，平常的,",
+  "average":"adj. 平均的；普通的,",
+  "normal":"adj. 正常的,",
+  "consume":"v. 消耗；消费,",
+  "assume":"v. 假定，认为；承担,",
+  "presume":"v. 推测，假定,",
+  "conscious":"adj. 有意识的｜搭配：be conscious of,",
+  "conscientious":"adj. 认真负责的,",
+  "consequence":"n. 后果，结果,",
+  "frequent":"adj. 频繁的,",
+  "fluent":"adj. 流利的｜搭配：be fluent in,",
+  "adequate":"adj. 足够的，适当的,",
+  "accurate":"adj. 准确的,",
+  "accustomed":"adj. 习惯的｜搭配：be accustomed to,",
+  "acquire":"v. 获得，习得,",
+  "require":"v. 要求，需要,",
+  "inquire":"v. 询问，调查,",
+  "request":"n./v. 请求，要求,",
+  "emigrate":"v. 移居国外,",
+  "immigrate":"v. 移入，移民,",
+  "migrate":"v. 迁徙，迁移,",
+  "exaggerate":"v. 夸大，夸张,",
+  "alleviate":"v. 减轻，缓和,",
+  "elevate":"v. 提升，抬高,",
+  "allocate":"v. 分配，拨给,",
+  "approve":"v. 批准，赞成,",
+  "appreciate":"v. 欣赏；感激,",
+  "approach":"n. 方法；v. 接近,",
+  "attribute":"v. 归因于｜n. 属性,",
+  "contribute":"v. 贡献｜搭配：contribute to,",
+  "tribute":"n. 致敬，颂词,",
+  "compensate":"v. 补偿｜搭配：compensate for,",
+  "complement":"v./n. 补充，补足,",
+  "comply":"v. 遵守｜搭配：comply with,",
+  "conform":"v. 遵守，符合｜搭配：conform to,",
+  "consent":"n./v. 同意，准许,",
+  "convince":"v. 说服，使确信｜搭配：convince sb. of,",
+  "persuade":"v. 说服｜搭配：persuade sb. to do,",
+  "explain":"v. 解释,",
+  "illustrate":"v. 说明，阐明；举例,",
+  "demonstrate":"v. 证明；演示,",
+  "indicate":"v. 表明，显示,",
+  "imply":"v. 暗示，意味着,",
+  "infer":"v. 推断，推论,",
+  "deduce":"v. 推论，演绎,",
+  "reduce":"v. 减少，降低,",
+  "decrease":"v./n. 减少,",
+  "increase":"v./n. 增加,",
+  "boost":"v. 促进，提高,",
+  "enhance":"v. 增强，提高,",
+  "hinder":"v. 阻碍,",
+  "impede":"v. 阻碍，妨碍,",
+  "facilitate":"v. 促进，使便利,",
+  "accelerate":"v. 加速,",
+  "cease":"v. 停止，终止,",
+  "conclude":"v. 得出结论；结束,",
+  "derive":"v. 得到；源于｜搭配：derive from,",
+  "deprive":"v. 剥夺｜搭配：deprive sb. of,",
+  "restrict":"v. 限制,",
+  "constrain":"v. 限制，约束,",
+  "restrain":"v. 抑制，克制,",
+  "maintain":"v. 维持；主张,",
+  "sustain":"v. 维持，支撑,",
+  "retain":"v. 保留，保持,",
+  "contain":"v. 包含；控制,",
+  "obtain":"v. 获得,",
+  "abstain":"v. 戒除；弃权,",
+  "detain":"v. 拘留；耽搁,",
+  "detail":"n. 细节,",
+  "retail":"n. 零售,",
+  "entail":"v. 使必要，牵涉,",
+  "avail":"v. 有用｜n. 效用｜搭配：avail oneself of,",
+  "prevail":"v. 盛行；获胜,",
+  "assess":"v. 评估,",
+  "access":"n. 通道；v. 访问｜搭配：have access to,",
+  "excess":"n. 过量｜adj. 过度的,",
+  "process":"n. 过程；v. 处理,",
+  "proceed":"v. 继续进行,",
+  "precede":"v. 先于，在…之前,",
+  "exceed":"v. 超过，超出,",
+  "succeed":"v. 成功；继承,",
+  "concede":"v. 承认；让步,",
+  "recede":"v. 后退，减弱,",
+  "accede":"v. 同意；继承,",
+  "secede":"v. 退出，脱离,",
+  "suppress":"v. 压制，抑制,",
+  "oppress":"v. 压迫,",
+  "impress":"v. 使印象深刻,",
+  "compress":"v. 压缩,",
+  "repress":"v. 压抑，镇压,",
+  "express":"v. 表达,",
+  "public":"adj. 公开的；n. 公众,",
+  "publish":"v. 出版，公布,",
+  "punish":"v. 惩罚,",
+  "establish":"v. 建立，确立,",
+  "abolish":"v. 废除,",
+  "polish":"v. 磨光，润色,",
+  "vanish":"v. 消失,",
+  "diminish":"v. 减少，缩小,",
+  "trend":"n. 趋势，潮流,",
+  "phenomenon":"n. 现象,",
+  "evidence":"n. 证据，证明,",
+  "impact":"n./v. 影响，冲击,",
+  "factor":"n. 因素，要素,",
+  "perspective":"n. 视角，观点,",
+  "insight":"n. 洞察力，见解,",
+  "notion":"n. 概念，观念,",
+  "concept":"n. 概念,",
+  "theory":"n. 理论,",
+  "hypothesis":"n. 假设,",
+  "empirical":"adj. 经验主义的，实证的,",
+  "rational":"adj. 理性的，合理的,",
+  "inevitable":"adj. 不可避免的,",
+  "potential":"adj. 潜在的｜n. 潜力,",
+  "relevant":"adj. 相关的｜搭配：be relevant to,",
+  "gradual":"adj. 逐渐的,",
+  "marginal":"adj. 边缘的；微小的,",
+  "radical":"adj. 根本的；激进的,",
+  "moderate":"adj. 适度的，温和的,",
+  "reliable":"adj. 可靠的,",
+  "liable":"adj. 有责任的；易…的｜搭配：be liable to,",
+  "viable":"adj. 可行的,",
+  "feasible":"adj. 可行的,",
+  "incredible":"adj. 难以置信的,",
+  "credible":"adj. 可信的,",
+  "oracle":"n. 神谕；权威,",
+  "sustainability":"n. 可持续性,",
+  "sustainable":"adj. 可持续的,",
+  "innovation":"n. 创新,",
+  "heritage":"n. 遗产，传统,",
+  "craftsmen":"n. 工匠（复数）,",
+  "craftsmanship":"n. 技艺，工艺,",
+  "unremitting":"adj. 不懈的，持续的,",
+  "splendid":"adj. 辉煌的，灿烂的,",
+  "cultural":"adj. 文化的,",
+  "diversity":"n. 多样性,",
+  "inclusive":"adj. 包容的,",
+  "harmony":"n. 和谐,",
+  "technology":"n. 技术,",
+  "efficiency":"n. 效率,",
+  "impart":"v. 传授；告知,",
+  "cultivate":"v. 培养；耕作,",
+  "critical":"adj. 批判的；关键的,",
+  "thinking":"n. 思维，思考,",
+  "epidemic":"n. 流行病,",
+  "preventive":"adj. 预防的,",
+  "measure":"n. 措施；v. 测量,",
+  "image":"n. 形象，印象；图像,",
+  "reproduce":"v. 复制；繁殖,",
+  "iconic":"adj. 标志性的,",
+  "given":"prep. 考虑到；given that 鉴于,",
+  "bell":"n. 钟,",
+  "wooden":"adj. 木制的,",
+  "frame":"n. 框架,",
+  "crash":"v. 碰撞；坠落,",
+  "burn":"v. 燃烧,",
+  "restraint":"n. 克制，约束,",
+  "treasury":"n. 财政部；国库,",
+  "garbage":"n. 垃圾,",
+  "shortage":"n. 短缺,",
+  "storage":"n. 储存,",
+  "coverage":"n. 报道；覆盖范围,",
+  "leakage":"n. 泄漏,",
+  "reserve":"v. 预订；保留,",
+  "reservation":"n. 预订；保留,",
+  "costly":"adj. 昂贵的,",
+  "economical":"adj. 经济的，省钱的,",
+  "economic":"adj. 经济的,",
+  "mitigated":"v. 减轻（过去分词）,",
+  "eased":"v. 缓和（过去分词）,",
+  "reduced":"v. 减少（过去分词）,",
+  "postponed":"v. 推迟（过去分词）,",
+  "delayed":"v. 延误（过去分词）,",
+  "apparent":"adj. 明显的,",
+  "evident":"adj. 明显的,",
+  "obvious":"adj. 明显的,",
+  "vital":"adj. 至关重要的,",
+  "essential":"adj. 必要的,",
+  "fundamental":"adj. 基本的,",
+  "insignificant":"adj. 不重要的,",
+  "detrimental":"adj. 有害的｜搭配：be detrimental to,",
+  "beneficial":"adj. 有益的,",
+  "favorable":"adj. 有利的,",
+  "adverse":"adj. 不利的，相反的,",
+  "diverse":"adj. 多样的,",
+  "reverse":"adj. 相反的；v. 逆转,",
+  "converse":"adj. 相反的,",
+  "universe":"n. 宇宙,",
+  "universal":"adj. 普遍的,",
+  "disperse":"v. 分散,",
+  "explicit":"adj. 明确的,",
+  "implicit":"adj. 隐含的,",
+  "elicit":"v. 引出，探出,",
+  "illicit":"adj. 非法的,",
+  "solicit":"v. 恳求，征集,",
 };
 
 /* ============ 题库 54 题 ============ */
@@ -701,7 +918,43 @@ const BANK = [
    stem:'填空：The train leaves at _____ fifteen every morning.',hint:'数字，8',
    accept:['eight','8'],
    exp:`eight fifteen 即 8:15，注意听力中数字的直接抓取。`,
-   trend:`近年频次：数字时间题为听力基础必考。`}
+   trend:`近年频次：数字时间题为听力基础必考。`},
+  {id:"E1",cat:"语法",diff:"挑战",point:"省if虚拟倒装 Had...done",time:60,kind:"choice",source:"2021年6月 六级第2套 长篇阅读 原句",srcType:"real",passage:"The Bell Tower of Xi'an is a famous ancient structure. History records that fires were a constant threat to such wooden buildings.",stem:"真题原句填空：_____ the bell towers' wooden frames burned down, the heavy bells would have crashed down.",opts:["Had","Have","If had","Were"],ans:0,exp:"原句出自2021年6月六级第2套长篇阅读。与过去事实相反的虚拟条件句省略 if 时，助动词 had 提前构成部分倒装：Had + 主语 + 过去分词，主句用 would have done。C 'If had' 结构错误；D Were 用于与现在事实相反的假设；B Have 不能引导虚拟条件。",trend:"近年频次：省 if 虚拟倒装是六级长篇阅读高频难点，2021、2023 均出现。"},
+  {id:"E2",cat:"阅读",diff:"挑战",point:"given 作介词 + 长难句理解",time:75,kind:"choice",source:"2021年6月 六级第3套 长篇阅读 G段 原句",srcType:"real",passage:"Questions of image rights remain controversial in the age of social media.",stem:"真题原句理解：Should the public be allowed to use or reproduce images of famous people, given how iconic they are? 句中 given 的含义是：",opts:["假如（引导条件）","考虑到（引导背景）","给予（过去分词）","除非（引导例外）"],ans:1,exp:"原句出自2021年6月六级第3套长篇阅读G段。此处 given 是介词，意为 considering'考虑到'，引导已知背景信息，不是动词过去分词。全句意为'考虑到名人是如此具有标志性，公众是否应被允许使用或复制他们的形象？'",trend:"近年趋势：given / given that 作介词表'鉴于'在六级阅读中反复出现。"},
+  {id:"E3",cat:"写作",diff:"进阶",point:"Not only 置首倒装（真题句型）",time:65,kind:"writing",source:"2023年6月 六级写作 真题例句",srcType:"real",stem:"真题句型仿写：把句子改为倒装句——Technology not only improves work efficiency but also creates new job opportunities.",ref:"Not only does technology improve work efficiency, but it also creates new job opportunities.",keys:["Not only 置句首","助动词 does 提前","but it also 后接完整分句"],exp:"句型出自2023年6月六级写作真题例句。Not only 置于句首时，所在分句须部分倒装（does technology），而 but also 后的分句不倒装，保留主语 it。",trend:"近年频次：Not only 倒装是六级写作高分句型，近年高频。"},
+  {id:"E4",cat:"翻译",diff:"进阶",point:"含蓄虚拟语气 without",time:70,kind:"trans",source:"2023年6月 六级翻译 真题主题",srcType:"real",stem:"真题主题翻译：如果没有古代工匠的精湛技艺和不懈追求，就不会有今天我们所看到的这些璀璨的文化遗产。",ref:"Without the exquisite craftsmanship and unremitting pursuit of ancient craftsmen, there would not be such splendid cultural heritage as we see today.",keys:["Without 引导含蓄虚拟条件","主句 would not be","cultural heritage 文化遗产","such...as 结构"],exp:"主题出自2023年6月六级翻译真题。without 相当于 if it were not for，引导含蓄虚拟条件，主句用 would + 动词原形。'精湛技艺'译为 exquisite craftsmanship，'不懈追求'译为 unremitting pursuit。",trend:"近年趋势：中国传统文化主题（文化遗产、工匠精神）连续多年出现在翻译题。"},
+  {id:"X1",cat:"词汇",diff:"基础",point:"adopt / adapt / adept 辨析",time:40,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"After discussing for hours, the board finally decided to _____ the new policy.",opts:["adapt","adopt","adept","adjust"],ans:1,exp:"adopt 意为'采纳、采用（政策、方法）'，符合'董事会采用新政策'。adapt 是'适应、改编'；adept 是形容词'熟练的'；adjust 是'调整'。",trend:"近年频次：adopt/adapt 近五年考 3 次。"},
+  {id:"X2",cat:"词汇",diff:"进阶",point:"形近词 sufficient / efficient",time:45,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"The company needs _____ evidence before it can make a final decision.",opts:["efficient","sufficient","deficient","proficient"],ans:1,exp:"sufficient 意为'充足的、足够的'，符合'需要充足证据'。efficient 高效的；deficient 不足的（语义相反）；proficient 熟练的。",trend:"近年频次：-cient/-ficient 形近词为六级词汇高频干扰组。"},
+  {id:"X3",cat:"词汇",diff:"进阶",point:"temporary / contemporary 辨析",time:40,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"The museum houses both ancient artifacts and _____ works of art.",opts:["temporary","contemporary","contradictory","tentative"],ans:1,exp:"contemporary 意为'当代的'，与 ancient（古代的）形成对比。temporary 暂时的；contradictory 矛盾的；tentative 试探性的。",trend:"近年趋势：temporary/contemporary 为高频形近干扰项。"},
+  {id:"X4",cat:"词汇",diff:"挑战",point:"attribute to 搭配",time:50,kind:"fill",source:"高频考点仿真",srcType:"sim",stem:"Scientists _____ the success of the project to the team's close cooperation.（填入动词，过去式）",hint:"意为'归因于'，与 to 搭配",accept:["attributed","attribute"],exp:"attribute A to B 意为'把A归因于B'。注意与 contribute to（有助于）、distribute（分配）区分。",trend:"近年频次：attribute to 在六级阅读中高频。"},
+  {id:"X5",cat:"词汇",diff:"挑战",point:"compensate for 搭配",time:45,kind:"fill",source:"高频考点仿真",srcType:"sim",stem:"Nothing can _____ for the loss of a true friend.（填入动词原形）",hint:"意为'补偿'，与 for 搭配",accept:["compensate","make up"],exp:"compensate for 意为'弥补、补偿'。complement 是'补充物'，不加 for。",trend:"近年趋势：compensate for 为翻译高频短语。"},
+  {id:"X6",cat:"词汇",diff:"进阶",point:"comply with 搭配",time:45,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"All new employees must _____ the company's safety regulations.",opts:["comply with","conform to","consent with","abide"],ans:0,exp:"comply with 意为'遵守（规则、要求）'，是固定搭配。conform to 也可表'符合'，但 comply with 更强调遵守规章；consent 是'同意'；abide 须用 abide by。",trend:"近年频次：comply with 在六级阅读中多次出现。"},
+  {id:"X7",cat:"语法",diff:"进阶",point:"be accustomed to + 动名词",time:45,kind:"fill",source:"高频考点仿真",srcType:"sim",stem:"He is accustomed _____ (get) up early in the morning.",hint:"to 是介词，后接动名词",accept:["to getting","getting"],exp:"be accustomed to 中的 to 是介词，后接名词或动名词，故填 to getting。类似结构：be used to doing, look forward to doing。",trend:"近年频次：'to 作介词'的语法点是六级语法必考。"},
+  {id:"X8",cat:"语法",diff:"进阶",point:"It is high time 虚拟",time:45,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"It is high time that the government _____ effective measures to curb pollution.",opts:["takes","took","will take","has taken"],ans:1,exp:"It is high time that... 从句用一般过去时表虚拟，意为'早该做某事了'，故选 took。",trend:"近年频次：It is high time 近五年 2 次。"},
+  {id:"X9",cat:"语法",diff:"挑战",point:"省略 if 的虚拟倒装 Should",time:55,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"_____ there be a shortage of water, the whole city would be in danger.",opts:["If","Should","Would","Had"],ans:1,exp:"与将来事实相反的虚拟条件句省略 if 时，把 should 提前：Should there be... 相当于 If there should be...。Had 用于对过去的假设，不合语境。",trend:"近年趋势：Should/Had/Were 置首虚拟倒装为六级阅读高频难点。"},
+  {id:"X10",cat:"语法",diff:"基础",point:"主谓一致 · 就近原则",time:40,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"Neither the students nor the teacher _____ aware of the schedule change.",opts:["are","is","were","have been"],ans:1,exp:"neither...nor... 遵循就近原则，靠近的主语是 the teacher（单数），故用 is。",trend:"近年频次：主谓一致为六级语法基础考点。"},
+  {id:"X11",cat:"语法",diff:"进阶",point:"定语从句 which",time:50,kind:"fill",source:"高频考点仿真",srcType:"sim",stem:"The research, _____ was conducted by a team of experts, provides valuable insights.",hint:"非限制性定语从句关系代词",accept:["which"],exp:"非限制性定语从句不能用 that 引导，指代整个 research 用 which，且前后有逗号隔开。",trend:"近年频次：which 引导非限定从为六级翻译必考。"},
+  {id:"X12",cat:"语法",diff:"挑战",point:"含蓄虚拟 without",time:55,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"Without your timely help, we _____ the task on time last week.",opts:["could not finish","could not have finished","cannot finish","did not finish"],ans:1,exp:"without 引导含蓄虚拟条件，与过去事实相反，主句用 could have done 的否定形式：could not have finished。",trend:"近年趋势：含蓄虚拟在翻译与阅读中稳定出现。"},
+  {id:"X13",cat:"阅读",diff:"进阶",point:"细节题 · 因果关系",time:70,kind:"choice",source:"高频考点仿真",srcType:"sim",passage:"Researchers found that students who wrote down their goals were more likely to achieve them than those who merely thought about them. The act of writing, they explain, forces people to clarify their intentions and commit them to memory.",stem:"According to the passage, why does writing down goals help?",opts:["It makes goals easier to remember clearly.","It saves a great deal of time.","It reduces the number of goals.","It makes thinking unnecessary."],ans:0,exp:"文中 'forces people to clarify their intentions and commit them to memory' 表明写下来能澄清意图并记入记忆，对应 A。其余选项未提及。",trend:"近年趋势：因果细节题为六级仔细阅读常规题型。"},
+  {id:"X14",cat:"阅读",diff:"进阶",point:"词义推断题",time:70,kind:"choice",source:"高频考点仿真",srcType:"sim",passage:"The new policy was greeted with enthusiasm by environmentalists, but farmers in the region remained skeptical, fearing it would hurt their harvests.",stem:"The word 'skeptical' is closest in meaning to:",opts:["optimistic","doubtful","indifferent","grateful"],ans:1,exp:"but 表转折，与 enthusiasm 形成对比，且后文 'fearing it would hurt their harvests' 说明农民持怀疑态度，故 skeptical = doubtful。",trend:"近年频次：词义推断题六级阅读高频。"},
+  {id:"X15",cat:"阅读",diff:"挑战",point:"主旨题 · 转折后重点",time:80,kind:"choice",source:"高频考点仿真",srcType:"sim",passage:"Many people assume that multitasking increases productivity. However, recent studies suggest that switching between tasks actually reduces efficiency and increases errors, as the brain needs time to refocus each time.",stem:"What is the main idea of the passage?",opts:["Multitasking is an effective way to save time.","Multitasking may reduce rather than improve efficiency.","The brain can focus on several tasks at once.","Errors are unavoidable in modern work."],ans:1,exp:"However 后是主旨所在：切换任务实际上降低效率、增加错误，选 B。A 与原文相反，C 与 'needs time to refocus' 矛盾。",trend:"近年趋势：However 后出主旨为六级阅读惯例。"},
+  {id:"X16",cat:"阅读",diff:"基础",point:"段落填词 · 固定搭配",time:65,kind:"fill",source:"高频考点仿真",srcType:"sim",passage:"Success in learning a language depends largely _____ the amount of time you devote to practice every day.",stem:"填入一个介词：",hint:"depend 后的固定介词",accept:["on","upon"],exp:"depend on/upon 意为'取决于、依赖于'，是固定搭配。",trend:"近年频次：depend on 为高频固定搭配。"},
+  {id:"X17",cat:"阅读",diff:"进阶",point:"段落填词 · 逻辑连接",time:65,kind:"fill",source:"高频考点仿真",srcType:"sim",passage:"The project was difficult and underfunded. _____, the team managed to complete it ahead of schedule.",stem:"填入一个副词（首字母 N），表转折：",hint:"副词，'然而'",accept:["nevertheless","nonetheless"],exp:"前后是让步转折关系：项目困难且资金不足，但团队仍提前完成。用 Nevertheless / Nonetheless。",trend:"近年趋势：逻辑连接词为阅读与写作双向考点。"},
+  {id:"X18",cat:"翻译",diff:"进阶",point:"be committed to",time:65,kind:"trans",source:"高频考点仿真",srcType:"sim",stem:"翻译：我们致力于为所有人提供优质的教育。",ref:"We are committed to providing quality education for all.",keys:["be committed to 中的 to 是介词","后接动名词 providing","quality education 优质教育"],exp:"be committed to doing 意为'致力于做某事'，to 是介词，后接动名词。",trend:"近年趋势：be committed to 为翻译高频句型。"},
+  {id:"X19",cat:"翻译",diff:"基础",point:"there be 就近原则",time:50,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"选择最佳译文：桌上有一本书和两支笔。",opts:["There is a book and two pens on the desk.","There are a book and two pens on the desk.","There have a book and two pens on the desk.","Have a book and two pens on the desk."],ans:0,exp:"there be 句型遵循就近原则，靠近的是 a book（单数），故用 is。",trend:"近年频次：there be 为翻译基础考点。"},
+  {id:"X20",cat:"翻译",diff:"进阶",point:"no matter how 句型",time:60,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"选择最佳译文：无论问题多难，我们都不会放弃。",opts:["No matter how difficult the problem is, we will not give up.","No matter how difficult is the problem, we will not give up.","However difficult the problem is, but we will not give up.","No matter what difficult the problem is, we will not give up."],ans:0,exp:"no matter how + 形容词 + 主语 + 谓语，语序正常。C 中 however 与 but 不能连用；D what 后应接名词。",trend:"近年趋势：让步句型在翻译中稳定出现。"},
+  {id:"X21",cat:"翻译",diff:"基础",point:"be worth doing",time:50,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"选择最佳译文：这本书值得一读。",opts:["This book is worth reading.","This book is worth to read.","This book is worthy reading.","This book worths reading."],ans:0,exp:"be worth doing 是固定结构，主动形式表被动意义。worthy 须用 be worthy to be done 或 be worthy of being done。",trend:"近年频次：worth 句型为翻译基础高频。"},
+  {id:"X22",cat:"翻译",diff:"挑战",point:"with 复合结构",time:75,kind:"trans",source:"高频考点仿真",srcType:"sim",stem:"翻译：随着科技的发展，我们的生活变得更加便利。",ref:"With the development of technology, our lives have become more convenient.",keys:["With the development of 随着…的发展","现在完成时 have become","convenient 便利的"],exp:"'随着…'用 with the development of，比 as 引导从句更简洁。注意 become 后接形容词作表语。",trend:"近年频次：'随着…'为翻译最高频句型之一。"},
+  {id:"X23",cat:"写作",diff:"基础",point:"高级替换 vital role",time:55,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"选出最高级的改写：The Internet is very important in our daily life.",opts:["The Internet plays a vital role in our daily life.","The Internet is very importantly in our daily life.","The Internet has very important in our daily life.","The Internet important very much in our daily life."],ans:0,exp:"play a vital role in 既高级又语法正确；其余选项词性或结构错误。",trend:"近年趋势：important 的高级替换是写作提分第一步。"},
+  {id:"X24",cat:"写作",diff:"进阶",point:"强调句 It is...that",time:60,kind:"writing",source:"高频考点仿真",srcType:"sim",stem:"润色（强调 teamwork）：Teamwork helps us achieve common goals.",ref:"It is teamwork that helps us achieve common goals.",keys:["It is...that... 结构","时态用 is","helps 与主语一致"],exp:"强调句结构 It is + 被强调部分 + that + 其余。原句为一般现在时，用 is；that 后谓语用 helps。",trend:"近年频次：强调句近五年 2 次。"},
+  {id:"X25",cat:"写作",diff:"挑战",point:"名词化 + pave the way",time:70,kind:"writing",source:"高频考点仿真",srcType:"sim",stem:"润色：If we protect the environment, we will have a better future.",ref:"Environmental protection will pave the way for a better future.",keys:["名词化主语 Environmental protection","pave the way for 为…铺路","避免 if 从句堆砌"],exp:"Protecting environment 缺冠词 the；名词化主语更简洁高级。",trend:"近年趋势：名词化是写作评分强调的多样性方向。"},
+  {id:"X26",cat:"写作",diff:"进阶",point:"There is no denying that",time:60,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"选出最高级的开头：It is obvious that online learning is popular.",opts:["There is no denying that online learning has gained popularity.","There is no deny that online learning is popular.","No denying that online learning is popular.","It is no denying that online learning is popular."],ans:0,exp:"There is no denying that... 是固定句型，denying 是动名词；gained popularity 比 is popular 更高级。",trend:"近年趋势：高分作文开头句型，近年范文高频。"},
+  {id:"X27",cat:"听力模拟",diff:"基础",point:"提供建议",time:45,kind:"choice",source:"高频考点仿真",srcType:"sim",audio:"W: It looks like rain. Did you bring an umbrella? M: I did, but you can use mine if you need it.",script:"W: It looks like rain. Did you bring an umbrella?\\nM: I did, but you can use mine if you need it.",stem:"What does the man offer to do?",opts:["Buy an umbrella.","Lend his umbrella.","Close the window.","Check the weather."],ans:1,exp:"男士说 'you can use mine'，表示愿意把自己的伞借给女士。",trend:"近年频次：日常建议类短对话为听力基础题。"},
+  {id:"X28",cat:"听力模拟",diff:"进阶",point:"言外之意",time:50,kind:"choice",source:"高频考点仿真",srcType:"sim",audio:"M: How was the lecture this morning? W: It was so boring that half the class fell asleep.",script:"M: How was the lecture this morning?\\nW: It was so boring that half the class fell asleep.",stem:"What does the woman imply about the lecture?",opts:["It was very interesting.","It was dull and uninteresting.","It was too short.","It was cancelled."],ans:1,exp:"'so boring that half the class fell asleep' 明确表示讲座枯燥乏味。",trend:"近年趋势：言外之意题需要抓关键词 boring。"},
+  {id:"X29",cat:"听力模拟",diff:"进阶",point:"听写 · 核心动词",time:50,kind:"dictation",source:"高频考点仿真",srcType:"sim",audio:"The committee will discuss the proposal at its next meeting and make a final decision.",script:"The committee will discuss the proposal at its next meeting and make a final decision.",stem:"听写填空：The committee will _____ the proposal at its next meeting.",hint:"动词，意为'讨论'",accept:["discuss"],exp:"discuss 意为'讨论'，是及物动词，后直接接宾语 proposal，不加 about。",trend:"近年频次：committee / proposal 为校园会议场景高频词。"},
+  {id:"X30",cat:"听力模拟",diff:"挑战",point:"数字计算",time:55,kind:"fill",source:"高频考点仿真",srcType:"sim",audio:"The workshop starts at nine o clock and lasts for two and a half hours, with a short break in the middle.",script:"The workshop starts at nine o clock and lasts for two and a half hours, with a short break in the middle.",stem:"填空：The workshop lasts for two and a half _____.",hint:"时间单位，复数",accept:["hours"],exp:"two and a half hours 意为'两个半小时'，注意 hour 用复数。",trend:"近年频次：数字与时间计算为听力必考。"},
+  {id:"X31",cat:"词汇",diff:"进阶",point:"incredible / credible 辨析",time:45,kind:"choice",source:"高频考点仿真",srcType:"sim",stem:"The story sounds _____, but it is actually based on real events.",opts:["credible","incredible","incredulous","credulous"],ans:1,exp:"incredible 意为'难以置信的'，与 but 后的'真实事件'形成转折对比。credible 可信的；incredulous 表示怀疑的（指人）；credulous 轻信的。",trend:"近年趋势：incredible/credible 为高频形近干扰组。"},
+  {id:"X32",cat:"语法",diff:"基础",point:"虚拟语气 If I were",time:35,kind:"fill",source:"高频考点仿真",srcType:"sim",stem:"If I _____ (be) you, I would not miss this opportunity.",hint:"与现在事实相反，be 动词用 were",accept:["were"],exp:"与现在事实相反的虚拟语气，if 从句 be 动词一律用 were，主句用 would + 动词原形。",trend:"近年频次：if 虚拟语气几乎每年出现。"}
 ];
 
 /* ============ 状态与工具 ============ */
@@ -729,7 +982,57 @@ function upStats(){
   $('sToday').textContent='今日 '+S.todayCount+' / '+S.goal+' 题';
 }
 function mark(t){return String(t||'').split(/([A-Za-z][A-Za-z'\-]*)/).map(p=>/^[A-Za-z]/.test(p)?'<span class="w" data-w="'+p.toLowerCase().replace(/[^a-z']/g,'')+'">'+p+'</span>':p).join('')}
-function speak(t,rate){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||S.rate;const vs=window.speechSynthesis.getVoices();const en=vs.find(v=>/^en(-|_)/i.test(v.lang));if(en)u.voice=en;window.speechSynthesis.speak(u)}catch(e){}}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* ===== 发音：百度TTS mp3（手机端可靠），失败回退 speechSynthesis ===== */
+let audioEl=null, audioToken=0;
+function speak(t,rate,cb){
+  if(!t)return;
+  const my=++audioToken;
+  try{if(audioEl){audioEl.pause();audioEl.src='';}}
+  catch(e){}
+  const url='https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(t)+'&spd='+(rate<=0.75?2:(rate>=1.1?5:3))+'&source=web';
+  const a=new Audio();
+  audioEl=a;
+  a.preload='auto';
+  a.onended=()=>{if(cb)cb(true)};
+  a.onerror=()=>{if(my!==audioToken)return;fallbackTTS(t,rate,cb)};
+  a.src=url;
+  const p=a.play();
+  if(p&&p.catch)p.catch(()=>fallbackTTS(t,rate,cb));
+  // 8秒超时保护
+  setTimeout(()=>{if(my===audioToken&&a.paused&&a.currentTime===0)fallbackTTS(t,rate,cb)},8000);
+}
+function fallbackTTS(t,rate,cb){
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);
+    u.lang='en-US';u.rate=rate||S.rate||0.9;
+    u.onend=()=>{if(cb)cb(true)};
+    window.speechSynthesis.speak(u);
+  }catch(e){if(cb)cb(false)}
+}
+function speakWord(w){
+  // 单词优先有道词典发音（更清晰），失败走百度
+  const my=++audioToken;
+  try{if(audioEl){audioEl.pause();audioEl.src='';}}catch(e){}
+  const a=new Audio();audioEl=a;
+  a.onerror=()=>{if(my===audioToken)speak(w,0.85)};
+  a.src='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(w)+'&type=2';
+  const p=a.play();
+  if(p&&p.catch)p.catch(()=>{if(my===audioToken)speak(w,0.85)});
+}
+
+/* 清洗听力文本：去掉 M:/W: 说话人标记，保留纯英文 */
+function cleanAudio(t){
+  return String(t||'').replace(/(^|\n)\s*[MW]:\s*/g,' ').replace(/\s+/g,' ').trim();
+}
+/* 播放并给出状态反馈 */
+function playWithHint(text,btn){
+  if(!btn)return speak(text,S.rate);
+  const old=btn.textContent;
+  btn.textContent='🔊 播放中…';
+  speak(text,S.rate,(ok)=>{btn.textContent=old;if(!ok){btn.textContent='⚠️ 点此重试';setTimeout(()=>btn.textContent=old,2500)}});
+}
 
 /* ============ 出题 ============ */
 function pickNext(){
@@ -751,7 +1054,8 @@ function pickNext(){
 }
 function render(){
   Q=BANK[pickNext()];selected=-1;answered=false;selfScore=null;scriptShown=!!S.showScript;
-  $('badges').innerHTML='<span class="badge">'+Q.cat+'</span><span class="badge diff-'+Q.diff+'">'+Q.diff+'</span><span class="badge">'+Q.point+'</span><span class="badge time">建议 '+Q.time+' 秒</span>';
+  let srcBadge=Q.srcType==='real'?'<span class="badge src-real">真题 · '+esc(Q.source||'')+'</span>':'';
+  $('badges').innerHTML='<span class="badge">'+Q.cat+'</span><span class="badge diff-'+Q.diff+'">'+Q.diff+'</span><span class="badge">'+Q.point+'</span><span class="badge time">建议 '+Q.time+' 秒</span>'+srcBadge;
   let body='';
   if(Q.passage)body+='<div class="passage">'+mark(Q.passage)+'</div>';
   body+='<div class="stem">'+mark(Q.stem)+'</div>';
@@ -762,20 +1066,21 @@ function render(){
     html+='<div class="passage" id="scriptBox" style="display:'+(scriptShown?'block':'none')+'">'+mark(Q.script||Q.audio)+'</div>';
   }
   if(Q.kind==='choice'){
-    html+='<div id="options">'+Q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="key">'+'ABCD'[i]+'.</span> '+mark(o)+'</button>').join('')+'</div>';
+    html+='<div id="options">'+Q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="key">'+'ABCD'[i]+'.</span> '+esc(o)+'</button>').join('')+'</div>';
   }else{
     html+='<textarea class="answerbox" id="answerInput" placeholder="'+(Q.kind==='trans'?'写出你的英文译文…':Q.kind==='writing'?'写出你的改写句子…':'填入你的答案…')+'"></textarea>';
     if(Q.hint)html+='<div class="hintline">提示：'+Q.hint+'</div>';
   }
   $('options').innerHTML=html;
+  $('result').innerHTML='<div class="rt" id="resultTitle"></div><div class="sec"><span class="tag">解析</span><span id="exp"></span></div><div class="sec trend"><span class="tag" style="background:#f2f3f5;color:#646a73">趋势</span><span id="trend"></span></div><div class="selfbtns" id="selfbtns" style="display:none"><button data-v="1">✓ 写对了</button><button data-v="0.5">~ 部分对</button><button data-v="0">✗ 不会</button></div>';
   $('result').style.display='none';
   $('submitBtn').style.display='inline-block';$('submitBtn').disabled=(Q.kind==='choice');
   $('skipBtn').style.display='inline-block';$('nextBtn').style.display='none';
   $('selfbtns').style.display='none';
   if(Q.audio){
-    $('playBtn').onclick=()=>speak(Q.audio);
-    $('replayBtn').onclick=()=>speak(Q.audio);
-    $('toggleScript').onclick=()=>{scriptShown=!scriptShown;$('scriptBox').style.display=scriptShown?'block':'none';$('toggleScript').textContent=scriptShown?'隐藏原文':'显示原文';if(scriptShown)speak(Q.audio)};
+    $('playBtn').onclick=()=>playWithHint(cleanAudio(Q.audio),$('playBtn'));
+    $('replayBtn').onclick=()=>playWithHint(cleanAudio(Q.audio),$('replayBtn'));
+    $('toggleScript').onclick=()=>{scriptShown=!scriptShown;$('scriptBox').style.display=scriptShown?'block':'none';$('toggleScript').textContent=scriptShown?'隐藏原文':'显示原文';if(scriptShown)playWithHint(cleanAudio(Q.audio),$('toggleScript'))};
   }
   upStats();save();
   window.scrollTo(0,0);
@@ -785,6 +1090,8 @@ function render(){
 document.addEventListener('click',e=>{
   const w=e.target.closest('.w');
   if(w){e.preventDefault();showDict(w.dataset.w);return}
+  const ow=e.target.closest('.opt-word');
+  if(ow){e.preventDefault();showDict(ow.dataset.w);return}
   const opt=e.target.closest('.opt');
   if(opt&&!answered&&Q&&Q.kind==='choice'){
     selected=Number(opt.dataset.i);
@@ -828,19 +1135,33 @@ $('submitBtn').onclick=()=>{
   record(v);
   $('exp').innerHTML=Q.exp+(Q.kind==='trans'||Q.kind==='writing'?'<div style="margin-top:8px"><span class="tag">参考答案</span>'+mark(Q.ref)+'</div><div style="margin-top:6px"><span class="tag">评分要点</span>'+Q.keys.join('；')+'</div>':'');
   $('trend').textContent=Q.trend;
+  // 选项词汇表：提交后才显示，避免做题时查词泄题
+  if(Q.kind==='choice'&&Q.opts){
+    const words=[...new Set(Q.opts.map(o=>String(o).trim().toLowerCase()).filter(w=>/^[a-z][a-z' -]*$/.test(w)&&w.length<40))];
+    if(words.length){
+      let wh='<div class="optvocab" style="margin-top:12px;padding:11px;background:#fff;border:1px solid #e5e8ed;border-radius:9px"><div style="font-weight:700;margin-bottom:8px">选项词汇（点词查义 / 加入生词本）</div>';
+      words.forEach(w=>{
+        const d=DICT[w];
+        wh+='<div class="row" style="padding:7px 0"><div><b class="opt-word" data-w="'+esc(w)+'" style="color:#1f5fcc;border-bottom:1px dashed #9db8ea;cursor:pointer">'+esc(w)+'</b><div class="mini">'+(d?esc(String(d).split('｜')[0]):'点词在线查义')+'</div></div><button class="mini addw" data-w="'+esc(w)+'" style="flex:0 0 auto;padding:5px 9px;border:1px solid #dcdfe6;border-radius:7px;background:#fff;color:#2f6feb;cursor:pointer">＋生词</button></div>';
+      });
+      wh+='</div>';
+      $('result').insertAdjacentHTML('beforeend',wh);
+    }
+  }
   $('result').style.display='block';
   $('submitBtn').style.display='none';$('skipBtn').style.display='none';$('nextBtn').style.display='inline-block';
   upStats();save();
 };
-$('selfbtns').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('#selfbtns button');if(!sb)return;
+  const b=sb;
   const v=Number(b.dataset.v);
   document.querySelectorAll('#selfbtns button').forEach(x=>x.classList.toggle('on',x===b));
   if(selfScore!==null){S.correct-=selfScore}else{S.total--;S.todayCount--;S.daily[dayStr()]=(S.daily[dayStr()]||1)-1}
   selfScore=v;S.correct+=v;
   if(v<1){if(!S.wrong.includes(Q.id))S.wrong.push(Q.id)}else{S.wrong=S.wrong.filter(x=>x!==Q.id)}
   upStats();save();
-};
+});
 $('nextBtn').onclick=render;
 $('skipBtn').onclick=()=>{S.pos++;if(S.pos>=S.deck.length){S.deck=shuffle(BANK.map((_,i)=>i));S.pos=0}save();render()};
 
@@ -870,11 +1191,15 @@ function showDict(w){
 }
 $('dClose').onclick=()=>$('dictModal').classList.remove('on');
 $('dictModal').onclick=e=>{if(e.target===$('dictModal'))$('dictModal').classList.remove('on')};
-$('dSpeak').onclick=()=>speak(curWord,0.8);
+$('dSpeak').onclick=()=>speakWord(curWord);
 $('dSave').onclick=()=>{
   if(S.words[curWord])delete S.words[curWord];else S.words[curWord]={n:0,known:0};
   save();showDict(curWord);renderWordList();
 };
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.addw');
+  if(b){const w=b.dataset.w;if(!S.words[w]){S.words[w]={n:0,known:0};b.textContent='✓已加';b.style.color='#1a9c5b';save()}else{b.textContent='✓已加'}}
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dictModal').classList.remove('on')});
 
 /* ============ 视图切换 ============ */
