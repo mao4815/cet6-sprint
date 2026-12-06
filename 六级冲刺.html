@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#2f6feb">
+<title>六级冲刺 · 小题快练</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0 0 66px;background:#f4f6f9;color:#1f2329;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:12px}
+header{background:#2f6feb;color:#fff;border-radius:14px;padding:15px 16px 13px}
+header h1{margin:0;font-size:19px;font-weight:700}
+header .sub{font-size:12px;opacity:.85;margin:2px 0 11px}
+.stats{display:flex;gap:8px}
+.stat{flex:1;background:rgba(255,255,255,.16);border-radius:10px;padding:9px 4px;text-align:center}
+.stat .num{font-size:21px;font-weight:700;line-height:1.2}
+.stat .lab{font-size:11px;opacity:.9;margin-top:2px}
+.today{font-size:12px;margin-top:9px;opacity:.9;text-align:right}
+.card{background:#fff;border-radius:14px;margin-top:12px;padding:15px;box-shadow:0 2px 10px rgba(31,35,41,.05)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.badge{font-size:12px;padding:4px 9px;border-radius:20px;background:#eef3ff;color:#2f6feb;font-weight:600}
+.badge.diff-基础{background:#eafaf1;color:#1a9c5b}
+.badge.diff-进阶{background:#fff4e5;color:#c77800}
+.badge.diff-挑战{background:#fdeeee;color:#d64545}
+.badge.time{background:#f2f3f5;color:#646a73}
+.passage{background:#f7f9fc;border-left:3px solid #2f6feb;border-radius:6px;padding:11px 13px;font-size:15px;line-height:1.85;margin-bottom:13px;color:#333;position:relative}
+.stem{font-size:17px;line-height:1.7;font-weight:600;margin-bottom:12px;word-break:break-word}
+.w{border-bottom:1px dashed #9db8ea;color:#1f5fcc;cursor:pointer}
+.w:active{background:#eef3ff}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 13px;font-size:16px;line-height:1.5;border:1px solid #dcdfe6;border-radius:10px;background:#fff;color:#1f2329;cursor:pointer}
+.opt .key{display:inline-block;min-width:22px;font-weight:700;color:#2f6feb}
+.opt.sel{border-color:#2f6feb;background:#eef3ff}
+.opt.right{border-color:#22c55e;background:#eafaef}
+.opt.right .key{color:#1a9c5b}
+.opt.wrong{border-color:#ef4444;background:#feeeee}
+.opt.wrong .key{color:#d64545}
+.answerbox{width:100%;padding:13px;border:1px solid #dcdfe6;border-radius:10px;font-size:16px;line-height:1.6;resize:vertical;min-height:88px;font-family:inherit}
+.answerbox:focus{outline:none;border-color:#2f6feb}
+.hintline{font-size:13px;color:#8a9099;margin:8px 0}
+.audio{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.audio button{padding:9px 14px;border:none;border-radius:9px;background:#2f6feb;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.audio button.ghost{background:#fff;color:#5a6270;border:1px solid #dcdfe6}
+.btns{display:flex;gap:9px;margin-top:13px}
+button.act{flex:1;padding:13px 8px;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}
+.primary{background:#2f6feb;color:#fff}
+.primary:disabled{background:#b8c9e8;cursor:not-allowed}
+.ghost{background:#fff;color:#5a6270;border:1px solid #dcdfe6 !important}
+.okbtn{background:#eafaf1;color:#1a9c5b;border:1px solid #b7e4c7 !important}
+.result{display:none;margin-top:13px;padding:13px;background:#f7f9fc;border-radius:10px;font-size:15px;line-height:1.75}
+.rt{font-size:17px;font-weight:700;margin-bottom:8px}
+.rt.ok{color:#1a9c5b}.rt.no{color:#d64545}
+.sec{margin-top:9px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#2f6feb;background:#eef3ff;padding:2px 8px;border-radius:5px;margin-right:6px}
+.trend{color:#6b7280;font-size:14px}
+.selfbtns{display:flex;gap:8px;margin-top:11px}
+.selfbtns button{flex:1;padding:10px 4px;border-radius:9px;border:1px solid #dcdfe6;background:#fff;font-size:14px;cursor:pointer}
+.selfbtns button.on{background:#2f6feb;color:#fff;border-color:#2f6feb}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:6px 11px;border:1px solid #dcdfe6;border-radius:20px;background:#fff;color:#5a6270;font-size:13px;cursor:pointer}
+.chip.on{background:#2f6feb;color:#fff;border-color:#2f6feb}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e8ed;display:flex;z-index:20;max-width:680px;margin:0 auto}
+nav button{flex:1;padding:10px 2px 12px;border:none;background:none;color:#8a9099;font-size:12px;cursor:pointer;position:relative}
+nav button.on{color:#2f6feb;font-weight:700}
+nav button .ico{display:block;font-size:19px;line-height:1.2}
+.view{display:none}.view.on{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f1f3;gap:10px}
+.row:last-child{border-bottom:none}
+.mini{font-size:13px;color:#8a9099}
+.muted{color:#9aa0aa}
+.bar{height:9px;background:#eef1f5;border-radius:5px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:#2f6feb;border-radius:5px}
+.heat{display:flex;gap:5px;align-items:flex-end;height:70px;margin-top:10px}
+.heat div{flex:1;text-align:center;font-size:11px;color:#9aa0aa}
+.heat .col{height:60px;display:flex;align-items:flex-end;justify-content:center}
+.heat .col i{display:block;width:70%;background:#2f6feb;border-radius:4px 4px 0 0;min-height:2px}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f1f3}
+.setrow:last-child{border-bottom:none}
+.seg{display:flex;gap:5px}
+.seg button{padding:6px 10px;border:1px solid #dcdfe6;background:#fff;border-radius:7px;font-size:13px;cursor:pointer}
+.seg button.on{background:#2f6feb;color:#fff;border-color:#2f6feb}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,25,35,.45);z-index:50;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.mbox{background:#fff;width:100%;max-width:680px;border-radius:16px 16px 0 0;padding:18px 18px 22px;max-height:82vh;overflow:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mhead .wd{font-size:26px;font-weight:700;color:#1f2329}
+.mhead .cl{border:none;background:#f2f3f5;width:32px;height:32px;border-radius:50%;font-size:20px;color:#646a73;cursor:pointer}
+.phon{color:#8a9099;font-size:14px;margin-bottom:8px}
+.mean{font-size:16px;line-height:1.8;white-space:pre-wrap}
+.extra{font-size:14px;color:#5a6270;line-height:1.7;margin-top:9px;padding:9px;background:#f7f9fc;border-radius:8px}
+.mbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mbtns button,.mbtns a{flex:1;min-width:92px;text-align:center;padding:10px 6px;border:1px solid #dcdfe6;border-radius:9px;background:#fff;color:#2f6feb;font-size:14px;text-decoration:none;cursor:pointer}
+.mbtns button.saved{background:#eafaf1;color:#1a9c5b;border-color:#b7e4c7}
+.empty{text-align:center;color:#9aa0aa;padding:28px 10px;font-size:14px}
+.little{font-size:12px;color:#9aa0aa;margin-top:8px;text-align:center}
+@media(min-width:681px){.mbox{border-radius:16px;margin-bottom:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>六级冲刺 · 小题快练</h1>
+    <div class="sub">点词即查 · 多题型 · 错题重现 · 考前一周提分</div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="sTotal">0</div><div class="lab">刷题数</div></div>
+      <div class="stat"><div class="num" id="sAcc">0%</div><div class="lab">正确率</div></div>
+      <div class="stat"><div class="num" id="sStreak">0</div><div class="lab">连续打卡(天)</div></div>
+    </div>
+    <div class="today" id="sToday">今日 0 / 30 题</div>
+  </header>
+
+  <!-- 练习 -->
+  <section class="view on" id="vPractice">
+    <div class="card">
+      <div class="filters" id="filters"></div>
+      <div class="badges" id="badges"></div>
+      <div id="qbody"></div>
+      <div id="options"></div>
+      <div class="btns">
+        <button class="act primary" id="submitBtn" disabled>提交 / 查看解析</button>
+        <button class="act ghost" id="skipBtn">跳过</button>
+        <button class="act primary" id="nextBtn" style="display:none">下一题</button>
+      </div>
+      <div class="result" id="result">
+        <div class="rt" id="resultTitle"></div>
+        <div class="sec"><span class="tag">解析</span><span id="exp"></span></div>
+        <div class="sec trend"><span class="tag" style="background:#f2f3f5;color:#646a73">趋势</span><span id="trend"></span></div>
+        <div class="selfbtns" id="selfbtns" style="display:none">
+          <button data-v="1">✓ 写对了</button>
+          <button data-v="0.5">~ 部分对</button>
+          <button data-v="0">✗ 不会</button>
+        </div>
+      </div>
+    </div>
+    <div class="little">点任意英文单词即可查词 · 听力题建议先听后看原文</div>
+  </section>
+
+  <!-- 生词本 -->
+  <section class="view" id="vWords">
+    <div class="card">
+      <div class="row"><b>我的生词本</b><span class="mini" id="wordCount">0 词</span></div>
+      <div id="wordList"></div>
+      <div class="btns" style="margin-top:14px">
+        <button class="act ghost" id="clearWords">清空生词本</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 统计 -->
+  <section class="view" id="vStats">
+    <div class="card">
+      <b>学习统计</b>
+      <div id="statRows"></div>
+    </div>
+    <div class="card">
+      <b>近 7 天练习量</b>
+      <div class="heat" id="heat"></div>
+    </div>
+    <div class="card">
+      <div class="row"><b>错题本</b><span class="mini" id="wrongCount">0 题</span></div>
+      <div id="wrongList"></div>
+      <div class="btns" style="margin-top:12px">
+        <button class="act primary" id="practiceWrong">只练错题</button>
+        <button class="act ghost" id="clearWrong">清空错题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="view" id="vSettings">
+    <div class="card">
+      <b>设置</b>
+      <div class="setrow"><span>听力语速</span><span class="seg" id="segRate">
+        <button data-v="0.7">0.7x</button><button data-v="0.85">0.85x</button><button data-v="1">1.0x</button><button data-v="1.2">1.2x</button>
+      </span></div>
+      <div class="setrow"><span>听力原文默认显示</span><span class="seg" id="segScript">
+        <button data-v="1">显示</button><button data-v="0">隐藏</button>
+      </span></div>
+      <div class="setrow"><span>错题优先重现</span><span class="seg" id="segWrong">
+        <button data-v="1">开启</button><button data-v="0">关闭</button>
+      </span></div>
+      <div class="setrow"><span>每日目标</span><span class="seg" id="segGoal">
+        <button data-v="20">20 题</button><button data-v="30">30 题</button><button data-v="50">50 题</button>
+      </span></div>
+      <div class="setrow"><span>清空全部本地数据</span><button class="act ghost" style="flex:0 0 auto;padding:8px 14px" id="resetAll">清空</button></div>
+      <div class="mini" style="margin-top:14px;line-height:1.7">所有数据只保存在你自己的浏览器里，不上传任何服务器。换浏览器或清缓存会丢失记录。</div>
+    </div>
+  </section>
+</div>
+
+<nav>
+  <button class="on" data-v="Practice"><span class="ico">✏️</span>练题</button>
+  <button data-v="Words"><span class="ico">📖</span>生词本</button>
+  <button data-v="Stats"><span class="ico">📊</span>统计</button>
+  <button data-v="Settings"><span class="ico">⚙️</span>设置</button>
+</nav>
+
+<div class="modal" id="dictModal">
+  <div class="mbox">
+    <div class="mhead"><span class="wd" id="dWord"></span><button class="cl" id="dClose">×</button></div>
+    <div class="phon" id="dPhon"></div>
+    <div class="mean" id="dMean"></div>
+    <div class="extra" id="dExtra" style="display:none"></div>
+    <div class="mbtns">
+      <button id="dSpeak">🔊 朗读</button>
+      <button id="dSave">＋ 生词本</button>
+      <a id="dOnline" target="_blank" rel="noopener">有道查词 ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 词库（覆盖题干高频词，点词即查） ============ */
+const DICT = {
+  affect:'v. 影响；感染｜搭配：affect sb./sth. 例句：Smoking affects health.',
+  effect:'n. 效果，影响；v. 产生｜搭配：have an effect on 对…有影响',
+  effective:'adj. 有效的，生效的｜搭配：effective measures 有效措施',
+  affection:'n. 喜爱，感情',
+  subject:'adj. 服从的；n. 主题；v. 使服从｜搭配：be subject to 受…支配',
+  subjected:'adj. 遭受的｜搭配：be subjected to 遭受（不好的事）',
+  assure:'v. 使确信，向…保证｜搭配：assure sb. that...',
+  ensure:'v. 确保，保证｜搭配：ensure that... / ensure sth.',
+  insure:'v. 给…保险｜搭配：insure sb. against...',
+  secure:'v. 获得；保护｜adj. 安全的',
+  compelling:'adj. 令人信服的；引人入胜的',
+  competing:'adj. 竞争的',
+  compulsory:'adj. 强制的，必修的',
+  complementary:'adj. 互补的，补充的',
+  susceptible:'adj. 易受影响的｜搭配：be susceptible to 易受…',
+  suspicious:'adj. 怀疑的｜搭配：be suspicious of',
+  substantial:'adj. 大量的；实质的',
+  superfluous:'adj. 多余的，过剩的',
+  mitigate:'v. 减轻，缓解｜搭配：mitigate the impact 缓解影响',
+  aggravate:'v. 加重，恶化',
+  magnify:'v. 放大，夸大',
+  manifest:'v. 表明；adj. 明显的',
+  virtual:'adj. 虚拟的；实际上的',
+  opportunity:'n. 机会｜搭配：take the opportunity 抓住机会',
+  hesitation:'n. 犹豫｜搭配：without hesitation 毫不犹豫',
+  dramatic:'adj. 显著的；戏剧性的',
+  shock:'n./v. 震惊；冲击',
+  virtual:'adj. 虚拟的；事实上的',
+  scientists:'n. 科学家（复数）',
+  survey:'n. 调查；v. 调查｜搭配：conduct a survey 做调查',
+  remote:'adj. 远程的；偏远的｜搭配：remote workers 远程工作者',
+  isolation:'n. 孤立，孤独｜搭配：social isolation 社交孤立',
+  atmosphere:'n. 气氛；大气',
+  cafe:'n. 咖啡馆',
+  recommendation:'n. 建议，推荐',
+  recommend:'v. 推荐，建议｜搭配：recommend that... (should) do',
+  reveal:'v. 揭示，透露',
+  regularly:'adv. 定期地，经常',
+  concentration:'n. 专注；浓度',
+  immune:'adj. 免疫的｜搭配：immune system 免疫系统',
+  response:'n. 反应，回应',
+  flexibility:'n. 灵活性',
+  demand:'v./n. 要求；需求｜搭配：demand that... (should) do',
+  discipline:'n. 纪律；自律；学科',
+  initially:'adv. 最初，起初',
+  lack:'v./n. 缺乏｜搭配：lack of 缺乏',
+  instructor:'n. 教师，指导者',
+  completion:'n. 完成｜搭配：completion rate 完成率',
+  material:'n. 材料；adj. 物质的',
+  struggle:'v./n. 挣扎，努力｜搭配：struggle to do 费力做',
+  proposal:'n. 提议，提案',
+  extend:'v. 延长，扩展',
+  welcome:'v. 欢迎；adj. 受欢迎的',
+  criticism:'n. 批评',
+  faculty:'n. 全体教师；学院',
+  divert:'v. 转移｜搭配：divert funds from 从…转移资金',
+  acquisition:'n. 获得；购置｜搭配：book acquisitions 图书采购',
+  pressing:'adj. 紧迫的｜搭配：a pressing need 迫切需求',
+  remedy:'n. 补救办法；v. 补救',
+  distribute:'v. 分配｜搭配：be distributed equally 平均分配',
+  analysis:'n. 分析（复数 analyses）',
+  neighborhood:'n. 街区，社区',
+  affluent:'adj. 富裕的',
+  density:'n. 密度｜搭配：population density 人口密度',
+  disparity:'n. 差距，悬殊',
+  inadvertently:'adv. 无意中，不经意地',
+  reinforce:'v. 加强，强化',
+  inequality:'n. 不平等',
+  overlook:'v. 忽视；俯瞰',
+  subtle:'adj. 微妙的，不易察觉的',
+  algorithmic:'adj. 算法的',
+  formally:'adv. 正式地',
+  route:'n. 路线',
+  rating:'n. 评分，等级',
+  dictate:'v. 决定；口述｜搭配：be dictated by 由…决定',
+  opaque:'adj. 不透明的；晦涩的',
+  appeal:'v./n. 呼吁；上诉｜搭配：appeal to 向…申诉',
+  increasingly:'adv. 越来越',
+  standard:'n. 标准；adj. 标准的｜搭配：living standards 生活水平',
+  improve:'v. 改善，提高',
+  improve:'v. 改善，提高',
+  construct:'v. 建造',
+  construction:'n. 建设，建造',
+  development:'n. 发展，开发',
+  economy:'n. 经济｜adj. economic 经济的',
+  individual:'n. 个人；adj. 个人的',
+  growth:'n. 成长，增长',
+  crucial:'adj. 至关重要的｜搭配：play a crucial role in',
+  role:'n. 角色，作用｜搭配：play a role in 在…起作用',
+  suggestion:'n. 建议',
+  carry:'v.  carrying｜搭配：carry out 实施，执行',
+  create:'v. 创造',
+  solution:'n. 解决办法｜搭配：solve the problem 解决问题',
+  importance:'n. 重要性｜搭配：be of great importance 非常重要',
+  combination:'n. 结合',
+  flexible:'adj. 灵活的',
+  encourage:'v. 鼓励',
+  confident:'adj. 自信的｜搭配：become confident 变得自信',
+  emphasize:'v. 强调',
+  teamwork:'n. 团队合作',
+  achieve:'v. 实现，达到｜搭配：achieve goals 实现目标',
+  common:'adj. 共同的，普通的',
+  ignore:'v. 忽视',
+  influence:'n./v. 影响',
+  social:'adj. 社会的',
+  media:'n. 媒体',
+  protect:'v. 保护',
+  environment:'n. 环境｜adj. environmental 环境的',
+  pave:'v. 铺｜搭配：pave the way for 为…铺路',
+  train:'n. 火车；v. 训练',
+  fly:'v. 飞行；乘飞机',
+  flight:'n. 航班',
+  ticket:'n. 票',
+  expense:'n. 费用｜adj. expensive 昂贵的',
+  conference:'n. 会议｜搭配：conference room 会议室',
+  book:'v. 预订；n. 书',
+  campus:'n. 校园',
+  deadline:'n. 截止日期',
+  extension:'n. 延期；延伸',
+  understand:'v. 理解｜adj. understanding 善解人意的',
+  congestion:'n. 拥堵',
+  quality:'n. 质量｜搭配：air quality 空气质量',
+  lane:'n. 车道｜搭配：bike lane 自行车道',
+  introduce:'v. 引入，介绍',
+  policy:'n. 政策',
+  crowded:'adj. 拥挤的',
+  technician:'n. 技术员',
+  replace:'v. 取代，更换',
+  repair:'n./v. 修理',
+  cost:'n. 成本，费用',
+  add:'v. 增加｜搭配：add up 累积',
+  bother:'v. 打扰，费心',
+  schedule:'n. 日程；v. 安排',
+  cancel:'v. 取消',
+  postpone:'v. 推迟',
+  confirm:'v. 确认',
+  available:'adj. 可获得的，有空的',
+  apply:'v. 申请；应用｜搭配：apply for 申请',
+  benefit:'n. 益处；v. 受益',
+  absence:'n. 缺乏；缺席',
+  formal:'adj. 正式的',
+  credit:'n. 学分；信用',
+  assignment:'n. 作业，任务',
+  lecture:'n. 讲座，课',
+  scholarship:'n. 奖学金',
+  graduate:'v. 毕业；n. 毕业生',
+  employment:'n. 就业',
+  interview:'n./v. 面试',
+  candidate:'n. 候选人',
+  resume:'n. 简历；v. 恢复',
+  experience:'n. 经验；经历',
+  skill:'n. 技能',
+  improve:'v. 提高'
+};
+
+/* ============ 题库 54 题 ============ */
+const BANK = [
+  /* ---------- 词汇 9 ---------- */
+  {id:'V1',cat:'词汇',diff:'基础',point:'近义词辨析 affect / effect',time:30,kind:'choice',
+   stem:'The new policy will _____ a significant change in the way we work.',
+   opts:['effect','affect','effective','affection'],ans:1,
+   exp:`affect 是动词"影响"；effect 作动词意为"产生（效果）"，作名词才是"效果"。此处需动词"影响"，选 affect。A 作动词不合语境；C 是形容词；D 是名词"喜爱"。`,
+   trend:`近年频次：affect/effect 几乎每年出现，基础必辨。`},
+  {id:'V2',cat:'词汇',diff:'基础',point:'固定搭配 be subject to',time:35,kind:'choice',
+   stem:'All employees will _____ the new safety regulations starting next month.',
+   opts:['subject to','be subject to','subjecting to','be subjected'],ans:1,
+   exp:`be subject to 意为"服从于、受…支配"，用于规则法律。be subjected to 多指"遭受（不愉快的事）"。A 缺系动词；C 结构错；D 缺 to。`,
+   trend:`近年趋势：be subject to 近五年出现 2 次。`},
+  {id:'V3',cat:'词汇',diff:'进阶',point:'assure / ensure / insure',time:40,kind:'choice',
+   stem:'The manager tried to _____ the clients that their data would be kept confidential.',
+   opts:['ensure','insure','assure','secure'],ans:2,
+   exp:`assure sb. that... 意为"向某人保证"，宾语是人。ensure 常用 ensure sth./that...，不接人作宾语；insure 是"给…保险"；secure 是"获得、保护"。`,
+   trend:`近年频次：三词辨析近五年考 3 次。`},
+  {id:'V4',cat:'词汇',diff:'进阶',point:'高级形容词语境辨析',time:45,kind:'choice',
+   stem:'The evidence was so _____ that even the skeptics changed their minds.',
+   opts:['compelling','competing','compulsory','complementary'],ans:0,
+   exp:`compelling 意为"令人信服的"，与"连怀疑者都改变想法"呼应。competing 竞争的；compulsory 强制的；complementary 互补的。`,
+   trend:`近年趋势：compelling 在阅读与写作中占比上升。`},
+  {id:'V5',cat:'词汇',diff:'挑战',point:'susceptible to 搭配',time:50,kind:'choice',
+   stem:'Without protection, the software is highly _____ to viruses and attacks.',
+   opts:['susceptible','suspicious','substantial','superfluous'],ans:0,
+   exp:`susceptible to 意为"易受…影响的"。suspicious 怀疑的；substantial 大量的；superfluous 多余的，都不能与 to 构成此义。`,
+   trend:`近年频次：susceptible to 近三年 2 次。`},
+  {id:'V6',cat:'词汇',diff:'基础',point:'come into effect 搭配',time:40,kind:'fill',
+   stem:'The new law will come into _____ next month.（填入一个单词）',hint:'名词，意为"生效"',
+   accept:['effect'],
+   exp:`come into effect 是固定搭配，意为"生效、实施"。注意 effect 是名词，不能用 affect。`,
+   trend:`近年频次：come into effect 为翻译高频短语。`},
+  {id:'V7',cat:'词汇',diff:'进阶',point:'词形转换 compel → compelling',time:45,kind:'fill',
+   stem:'The evidence was highly _____ (compel), so the jury was convinced.',hint:'形容词，双写 l 加 ing',
+   accept:['compelling'],
+   exp:`表示"令人信服的"用 compelling，由 compel 双写 l 加 -ing 构成。compelled 是"被迫的"，不合语境。`,
+   trend:`近年趋势：词形转换是六级语法填空常规考法。`},
+  {id:'V8',cat:'词汇',diff:'挑战',point:'措施类动词 mitigate',time:45,kind:'fill',
+   stem:'Green roofs were introduced to _____ (减轻) the urban heat island effect.',hint:'动词，以 m 开头',
+   accept:['mitigate','mitigated'],
+   exp:`mitigate 意为"减轻、缓解"，与"热岛效应"搭配。同义 replace：alleviate / ease。`,
+   trend:`近年趋势：mitigate 多见于"措施类"语境，频次上升。`},
+  {id:'V9',cat:'词汇',diff:'进阶',point:'adopt / adapt 辨析',time:40,kind:'choice',
+   stem:'The company decided to _____ a more flexible working policy.',
+   opts:['adapt','adopt','adept','adjust'],ans:1,
+   exp:`adopt 意为"采纳、采用（政策、方法）"，符合"采用弹性工作政策"。adapt 是"适应、改编"；adept 是形容词"熟练的"；adjust 是"调整"。`,
+   trend:`近年频次：adopt/adapt 近五年 3 次。`},
+
+  /* ---------- 语法 9 ---------- */
+  {id:'G1',cat:'语法',diff:'基础',point:'if 条件句虚拟语气',time:35,kind:'choice',
+   stem:'If I _____ you, I would take the opportunity without hesitation.',
+   opts:['am','were','was','be'],ans:1,
+   exp:`与现在事实相反的虚拟语气，if 从句用过去式，be 动词一律用 were，主句 would + 动词原形。`,
+   trend:`近年频次：if 虚拟语气几乎每年出现。`},
+  {id:'G2',cat:'语法',diff:'基础',point:'否定词置首倒装',time:40,kind:'choice',
+   stem:'Never before _____ such a dramatic change in technology.',
+   opts:['we have seen','have we seen','we saw','did we saw'],ans:1,
+   exp:`Never 置于句首须部分倒装，把助动词 have 提到主语前。A 未倒装；C 时态不符；D 形式错误。`,
+   trend:`近年频次：否定词倒装近五年 3 次。`},
+  {id:'G3',cat:'语法',diff:'基础',point:'过去分词作状语',time:45,kind:'choice',
+   stem:'_____ from the top of the mountain, the city looks tiny.',
+   opts:['Seeing','Seen','To see','Having seen'],ans:1,
+   exp:`主语 the city 与 see 是被动关系（城市"被看"），用过去分词 Seen。Seeing 表主动，逻辑主语错误。`,
+   trend:`近年趋势：非谓语状语为语法核心。`},
+  {id:'G4',cat:'语法',diff:'进阶',point:'It is high time 虚拟',time:40,kind:'choice',
+   stem:'It is high time that we _____ action to protect the environment.',
+   opts:['take','took','will take','have taken'],ans:1,
+   exp:`It is high time that... 从句用一般过去时表虚拟，意为"早该…了"。`,
+   trend:`近年频次：近五年 2 次，常与翻译结合。`},
+  {id:'G5',cat:'语法',diff:'进阶',point:'whose 引导定从',time:50,kind:'choice',
+   stem:'The company, _____ CEO resigned yesterday, is facing a crisis.',
+   opts:['which','whose','that','whom'],ans:1,
+   exp:`company 与 CEO 是所属关系，用 whose。which/that 不能表所属；whom 指人作宾语。`,
+   trend:`近年趋势：whose 常与翻译长句结合。`},
+  {id:'G6',cat:'语法',diff:'挑战',point:'Hardly...when... 倒装',time:55,kind:'choice',
+   stem:'Hardly _____ started when the power went out.',
+   opts:['had the meeting','the meeting had','did the meeting','the meeting has'],ans:0,
+   exp:`Hardly 置句首须过去完成时部分倒装：Hardly had + 主语 + 过去分词。`,
+   trend:`近年频次：Hardly...when... 近三年 2 次。`},
+  {id:'G7',cat:'语法',diff:'基础',point:'第三条件虚拟语气',time:45,kind:'fill',
+   stem:'If he _____ (study) harder, he would have passed the exam.',hint:'过去完成时',
+   accept:['had studied'],
+   exp:`与过去事实相反：If + had done，主句 would have done。故填 had studied。`,
+   trend:`近年频次：第三条件句为翻译与语法高频。`},
+  {id:'G8',cat:'语法',diff:'进阶',point:'Not only 置首倒装',time:50,kind:'fill',
+   stem:'Not only _____ he make the suggestion, but he also helped carry it out.',hint:'助动词，过去时',
+   accept:['did'],
+   exp:`Not only 置于句首，所在分句部分倒装，借助动词 did，后接动词原形 make。`,
+   trend:`近年趋势：not only 倒装近五年 3 次。`},
+  {id:'G9',cat:'语法',diff:'进阶',point:'名词性从句虚拟 (should) do',time:45,kind:'fill',
+   stem:'It is essential that we _____ (take) immediate action.',hint:'动词原形',
+   accept:['take','should take'],
+   exp:`It is essential/necessary/important that... 从句用 (should) + 动词原形，should 可省。`,
+   trend:`近年频次：该结构为写作与翻译高频句型。`},
+
+  /* ---------- 阅读 9 ---------- */
+  {id:'R1',cat:'阅读',diff:'基础',point:'细节题 · 同义替换',time:60,kind:'choice',
+   passage:`Coffee shops have become more than places to grab a quick drink. Many people now use them as informal offices, thanks to free Wi-Fi and a relaxed atmosphere. A recent survey found that 62% of remote workers visit a café at least once a week to escape the isolation of home-based work.`,
+   stem:'Why do many remote workers go to cafés?',
+   opts:['To enjoy better coffee.','To avoid feeling alone while working.','To save money on electricity.','To meet their clients.'],ans:1,
+   exp:`"escape the isolation of home-based work" 意为"摆脱居家工作的孤独感"，对应 B。A 未提及，C 无中生有，D 过度推断。"`,
+   trend:`近年趋势：同义替换细节题为基础必考。`},
+  {id:'R2',cat:'阅读',diff:'基础',point:'数字细节题',time:60,kind:'choice',
+   passage:`Sleep researchers recommend that adults aim for seven to nine hours of sleep per night. However, a study of 2,000 office workers revealed that nearly half regularly slept less than six hours, a level linked to reduced concentration and weaker immune response.`,
+   stem:'What did the study find about the office workers?',
+   opts:['Most slept over nine hours.','About 50% often slept under six hours.','They had stronger immune systems.','They avoided electronic devices.'],ans:1,
+   exp:`"nearly half regularly slept less than six hours" 即约一半人常睡不足 6 小时，选 B。A 相反，C 与 weaker 矛盾。`,
+   trend:`近年频次：数字细节题稳定出现。`},
+  {id:'R3',cat:'阅读',diff:'进阶',point:'not...but... 转折',time:70,kind:'choice',
+   passage:`While online learning offers flexibility, it demands self-discipline that many students initially lack. Instructors note that completion rates in fully online courses are often lower than in traditional classrooms, not because the material is harder, but because students struggle to manage their time effectively.`,
+   stem:'What is the main reason for lower completion rates?',
+   opts:['The material is more difficult.','Students lack effective time management.','Teachers give less feedback.','Platforms are unstable.'],ans:1,
+   exp:`"not because the material is harder, but because students struggle to manage their time" 明确否定 A，答案是 B。C、D 未提及。`,
+   trend:`近年频次：not...but... 转折近三年反复出现。`},
+  {id:'R4',cat:'阅读',diff:'进阶',point:'but 后出观点',time:65,kind:'choice',
+   passage:`The proposal to extend library hours was welcomed by students, but it has drawn criticism from some faculty members. They argue that keeping the building open past midnight would divert funds from book acquisitions, which they consider a more pressing need.`,
+   stem:'What do the faculty members mainly concern?',
+   opts:["Students' safety at night.",'Less money for buying books.','Noise from late-night study.',"Staff's working hours."],ans:1,
+   exp:`"divert funds from book acquisitions" 即转移购书资金，对应 B。其余选项未提及。`,
+   trend:`近年趋势：but 后观点题为阅读高频。`},
+  {id:'R5',cat:'阅读',diff:'挑战',point:'推理判断题',time:80,kind:'choice',
+   passage:`Urban green spaces are promoted as a remedy for heat and stress, yet their benefits are not distributed equally. A 2023 analysis found that low-income neighborhoods typically have 40% less tree cover than affluent areas, even when controlling for population density. This disparity suggests environmental improvements can inadvertently reinforce social inequalities.`,
+   stem:'What can be inferred from the passage?',
+   opts:['Green spaces are useless for heat.','Wealthy areas tend to have more tree cover.','Density determines tree cover.','The analysis was inaccurate.'],ans:1,
+   exp:`"low-income neighborhoods have 40% less tree cover than affluent areas" 可推出富裕地区树木更多，选 B。A 与首句矛盾，C 与 controlling for density 矛盾。`,
+   trend:`近年趋势：推理题答案多为原文改写，占比上升。`},
+  {id:'R6',cat:'阅读',diff:'挑战',point:'态度题 · 引号与转折',time:75,kind:'choice',
+   passage:`Critics of the gig economy focus on the absence of benefits, but this overlooks algorithmic management. Drivers may be formally 'independent,' yet their routes, ratings, and even break times are dictated by opaque systems they cannot appeal to.`,
+   stem:"What is the author's attitude toward 'independent'?",
+   opts:['Approving','Skeptical / ironic','Neutral','Ambiguous'],ans:1,
+   exp:`引号加 yet 转折表明作者认为"独立"只是名义上的，实则受算法控制，态度是怀疑、反讽的，选 B。`,
+   trend:`近年趋势：借引号与转折考态度，挑战档常见。`},
+  {id:'R7',cat:'阅读',diff:'基础',point:'段落填词 · 上下文',time:70,kind:'fill',
+   passage:`Many students believe that memorizing words is the only way to learn English. However, research shows that using words in real _____ is far more effective. Reading short passages and writing sentences help learners remember words longer.`,
+   stem:'根据上下文，填入成一个单词（首字母 c）：real _____',hint:'语境，意为"语境"',
+   accept:['context','contexts'],
+   exp:`"in real context" 意为"在真实语境中"，与后文"读短文、写句子"呼应，比单纯背单词更有效。`,
+   trend:`近年趋势：语境填词考查词汇在篇章中的运用。`},
+  {id:'R8',cat:'阅读',diff:'进阶',point:'段落填词 · 逻辑连接',time:70,kind:'fill',
+   passage:`Online courses save time and money. _____, they require strong self-discipline, and many students fail to finish them. Experts suggest setting a fixed study schedule to stay on track.`,
+   stem:'填入一个副词（首字母 H），连接前后两句：',hint:'表转折，"然而"',
+   accept:['however','nevertheless'],
+   exp:`前句讲网课优点，后句讲缺点，是转折关系，用 However（后有逗号）。`,
+   trend:`近年频次：逻辑连接词为六级阅读与写作双向考点。`},
+  {id:'R9',cat:'阅读',diff:'进阶',point:'段落填词 · 词义推断',time:75,kind:'fill',
+   passage:`The city planted thousands of trees to reduce summer temperatures. As a result, the urban heat island effect was greatly _____, and residents reported feeling more comfortable outdoors.`,
+   stem:'填入一个动词的过去分词（首字母 m），意为"减轻"：',hint:'与 effect 搭配',
+   accept:['mitigated','reduced','eased'],
+   exp:`mitigate the effect 意为"减轻影响"，符合"种树降温"的语境；reduced/eased 也可接受。`,
+   trend:`近年趋势：词义推断填词考验上下文逻辑。`},
+
+  /* ---------- 翻译 9 ---------- */
+  {id:'T1',cat:'翻译',diff:'基础',point:'越来越… + 语序',time:60,kind:'trans',
+   stem:'翻译：近年来，越来越多的年轻人喜欢在线购物。',
+   ref:`In recent years, more and more young people like shopping online.`,
+   keys:['In recent years 作时间状语','more and more 前置修饰名词','like shopping online 语序正确','主谓一致 like'],
+   exp:`常见错误：young people more and more like（语序错）；Recent years（缺介词）；likes（主谓不一致）。`,
+   trend:`近年频次：more and more 为翻译基础句型。`},
+  {id:'T2',cat:'翻译',diff:'基础',point:'被动语态',time:45,kind:'trans',
+   stem:'翻译：这座桥将于明年建成。',
+   ref:`This bridge will be built next year.`,
+   keys:['一般将来时 will','被动 be built','时间状语 next year'],
+   exp:`"桥被建"须用被动；will build 是主动，语义错误。`,
+   trend:`近年频次：被动语态几乎必考。`},
+  {id:'T3',cat:'翻译',diff:'进阶',point:'随着… + 生活水平',time:70,kind:'trans',
+   stem:'翻译：随着经济的发展，人们的生活水平提高了。',
+   ref:`With the development of the economy, people's living standards have improved.`,
+   keys:['With the development of the economy','living standards 用复数','现在完成时 have improved','economy 加 the'],
+   exp:`中式英语陷阱：Along with the economy develop（develop 形式错）；living level（不地道）；raise 及物误用。`,
+   trend:`近年趋势："随着…"近三年 2 次。`},
+  {id:'T4',cat:'翻译',diff:'进阶',point:'not only...but also...',time:65,kind:'trans',
+   stem:'翻译：他不仅提出了建议，还帮助实施了它。',
+   ref:`He not only made a suggestion but also helped carry it out.`,
+   keys:['not only...but also... 并列','carry out 实施','并列谓语时态一致'],
+   exp:`正常语序即可，不必强行倒装。常见错误：helped 写成 help（时态不一致）。`,
+   trend:`近年频次：not only...but also... 近五年 3 次。`},
+  {id:'T5',cat:'翻译',diff:'挑战',point:'play a role in',time:60,kind:'trans',
+   stem:'翻译：教育在个人的成长中起着至关重要的作用。',
+   ref:`Education plays a crucial role in an individual's growth.`,
+   keys:['play a crucial role in','an individual\'s 所有格','growth 用名词'],
+   exp:`B 项 grow 是动词错误；is play 结构错；take a role 不如 play a role 地道。`,
+   trend:`近年频次：play a role in 近三年 3 次。`},
+  {id:'T6',cat:'翻译',diff:'挑战',point:'Only + 状语倒装',time:70,kind:'trans',
+   stem:'翻译：只有这样才能解决问题。',
+   ref:`Only in this way can the problem be solved.`,
+   keys:['Only + 状语置首','部分倒装 can the problem','被动 be solved'],
+   exp:`Only in this way the problem can be solved（未倒装）是典型错误。`,
+   trend:`近年频次：Only 倒装近三年 2 次。`},
+  {id:'T7',cat:'翻译',diff:'基础',point:'固定句型 be worth doing',time:50,kind:'choice',
+   stem:'选择最佳译文：这本书值得一读。',
+   opts:['This book is worth reading.','This book is worth to read.','This book is worthy reading.','This book worths reading.'],ans:0,
+   exp:`be worth doing 是固定结构，主动形式表被动意义。worthy 须用 be worthy to be done / be worthy of being done。`,
+   trend:`近年频次：worth 句型为翻译基础高频。`},
+  {id:'T8',cat:'翻译',diff:'进阶',point:'no matter how 句型',time:60,kind:'choice',
+   stem:'选择最佳译文：无论问题多难，我们都不会放弃。',
+   opts:['No matter how difficult the problem is, we will not give up.',
+         'No matter how difficult is the problem, we will not give up.',
+         'However difficult the problem is, but we will not give up.',
+         'No matter what difficult the problem is, we will not give up.'],ans:0,
+   exp:`no matter how + 形容词 + 主语 + 谓语，语序正常。B 倒装错；C however 与 but 不能连用；D what 后接名词。`,
+   trend:`近年趋势：让步句型在翻译中稳定出现。`},
+  {id:'T9',cat:'翻译',diff:'基础',point:'there be 句型',time:50,kind:'choice',
+   stem:'选择最佳译文：桌上有一本书和两支笔。',
+   opts:['There is a book and two pens on the desk.','There are a book and two pens on the desk.',
+         'There have a book and two pens on the desk.','Have a book and two pens on the desk.'],ans:0,
+   exp:`there be 句型遵循就近原则，靠近的是 a book，故用 is。`,
+   trend:`近年频次：there be 为翻译基础考点。`},
+
+  /* ---------- 写作 9 ---------- */
+  {id:'W1',cat:'写作',diff:'基础',point:'be of + 抽象名词',time:60,kind:'writing',
+   stem:'润色句子（替换 very important）：Hard work is very important for success.',
+   ref:`Hard work is of great importance to success.`,
+   keys:['be of great importance','介词用 to','避免 very important'],
+   exp:`"be of + 抽象名词" 相当于 be + 形容词，是六级写作基础提分句型。`,
+   trend:`近年趋势：be of + 名词 为基础提分高频。`},
+  {id:'W2',cat:'写作',diff:'基础',point:'which 非限制性定语从句',time:55,kind:'writing',
+   stem:'合并句子：Many students choose online courses. Online courses offer great flexibility.',
+   ref:`Many students choose online courses, which offer great flexibility.`,
+   keys:['逗号后 which 引导非限定从','避免逗号拼接两个独立句','which 指代 online courses'],
+   exp:`逗号后不能用 that；也不能用逗号直接连接两个完整句子。`,
+   trend:`近年频次：which 非限定从为写作高频。`},
+  {id:'W3',cat:'写作',diff:'进阶',point:'过去分词作状语',time:65,kind:'writing',
+   stem:'润色：Because he was encouraged by his teacher, he became more confident.',
+   ref:`Encouraged by his teacher, he became more confident.`,
+   keys:['过去分词 Encouraged 作状语','表被动','主语 he 与 encourage 是被动关系'],
+   exp:`Encouraging 是主动，错误；Being encouraged 强调正在进行，不必要。`,
+   trend:`近年趋势：分词作状语在高分范文中常见。`},
+  {id:'W4',cat:'写作',diff:'进阶',point:'强调句 It is...that...',time:60,kind:'writing',
+   stem:'润色（强调 teamwork）：Teamwork helps us achieve common goals.',
+   ref:`It is teamwork that helps us achieve common goals.`,
+   keys:['It is...that... 结构','时态用 is','helps 与主语一致'],
+   exp:`强调句习惯用 that 不用 which；时态与原句一致。`,
+   trend:`近年频次：强调句近五年 2 次。`},
+  {id:'W5',cat:'写作',diff:'挑战',point:'否定词置首倒装',time:70,kind:'writing',
+   stem:'润色：We can hardly ignore the influence of social media.',
+   ref:`Hardly can we ignore the influence of social media.`,
+   keys:['Hardly 置句首','部分倒装 can we','动词原形 ignore'],
+   exp:`Hardly we can（未倒装）、Can hardly we（语序错）均为常见错误。`,
+   trend:`近年趋势：否定倒装为高分范文常见提分句。`},
+  {id:'W6',cat:'写作',diff:'挑战',point:'名词化 + 高级短语',time:75,kind:'writing',
+   stem:'润色：If we protect the environment, we will have a better future.',
+   ref:`Environmental protection will pave the way for a better future.`,
+   keys:['名词化主语 Environmental protection','pave the way for','避免 if 从句堆砌'],
+   exp:`Protecting environment 缺冠词 the；两个谓语直接堆砌是语法错误。`,
+   trend:`近年趋势：名词化是写作评分强调的多样性方向。`},
+  {id:'W7',cat:'写作',diff:'基础',point:'高级替换 important',time:55,kind:'choice',
+   stem:'选出最高级的改写：The Internet is very important in our daily life.',
+   opts:['The Internet plays a vital role in our daily life.',
+         'The Internet is very importantly in our daily life.',
+         'The Internet has very important in our daily life.',
+         'The Internet important very much in our daily life.'],ans:0,
+   exp:`play a vital role in 既高级又语法正确；其余选项词性或结构错误。`,
+   trend:`近年趋势：important 的高级替换是写作提分第一步。`},
+  {id:'W8',cat:'写作',diff:'进阶',point:'there is no denying that',time:60,kind:'choice',
+   stem:'选出最高级的开头：It is obvious that online learning is popular.',
+   opts:['There is no denying that online learning has gained popularity.',
+         'There is no deny that online learning is popular.',
+         'No denying that online learning is popular.',
+         'It is no denying that online learning is popular.'],ans:0,
+   exp:`There is no denying that... 是固定句型，denying 是动名词；gained popularity 比 is popular 更高级。`,
+   trend:`近年趋势：高分作文开头句型，近年范文高频。`},
+  {id:'W9',cat:'写作',diff:'进阶',point:'not only...but also... 倒装',time:65,kind:'choice',
+   stem:'选出最高级的改写：We can not only save time but also reduce costs.',
+   opts:['Not only can we save time, but we can also reduce costs.',
+         'Not only we can save time, but also reduce costs.',
+         'Not only can we save time, but also reduce costs.',
+         'Not only can save time, we can also reduce costs.'],ans:0,
+   exp:`Not only 置首前半句倒装，but also 后连接完整分句并保留主语 we，结构才完整。`,
+   trend:`近年趋势：该倒装为写作挑战档提分句。`},
+
+  /* ---------- 听力 9 ---------- */
+  {id:'L1',cat:'听力模拟',diff:'基础',point:'Why not 建议句型',time:40,kind:'choice',
+   audio:`M: I'm thinking of taking the train to Shanghai. W: That'll take about five hours. Why not fly? It's only two hours and the tickets aren't much more expensive.`,
+   script:`M: I'm thinking of taking the train to Shanghai.\nW: That'll take about five hours. Why not fly? It's only two hours and the tickets aren't much more expensive.`,
+   stem:'What does the woman suggest?',
+   opts:['Taking a train.','Flying to Shanghai.','Staying at home.','Buying cheaper tickets.'],ans:1,
+   exp:`"Why not fly?" 是典型的建议句型，并补充飞行只需两小时且票价贵不了多少。`,
+   trend:`近年频次：Why not 建议句为听力基础高频。`},
+  {id:'L2',cat:'听力模拟',diff:'基础',point:'地点转移题',time:35,kind:'choice',
+   audio:`W: The conference room is booked all afternoon. M: Then let's move our meeting to the campus café. W: Good idea. I'll let everyone know.`,
+   script:`W: The conference room is booked all afternoon.\nM: Then let's move our meeting to the campus café.\nW: Good idea. I'll let everyone know.`,
+   stem:'Where will the meeting be held?',
+   opts:['In the conference room.','In the campus café.','In the library.','In the man\'s office.'],ans:1,
+   exp:`会议室被占用，男士提议改到校园咖啡馆，女士说 Good idea 表示同意。`,
+   trend:`近年频次：地点转移题是短对话必考。`},
+  {id:'L3',cat:'听力模拟',diff:'进阶',point:'语气推断题',time:50,kind:'choice',
+   audio:`M: I heard you got the job at the design firm. Congratulations! W: Thanks, but I'm a bit nervous. I start next week and I've never worked in such a big team before.`,
+   script:`M: I heard you got the job at the design firm. Congratulations!\nW: Thanks, but I'm a bit nervous. I start next week and I've never worked in such a big team before.`,
+   stem:'What can we infer about the woman?',
+   opts:['She is experienced in big teams.','She feels uncertain about her new role.','She was rejected by the firm.','She starts next month.'],ans:1,
+   exp:`"a bit nervous" 加 "never worked in such a big team" 表明她对新角色有些不安。`,
+   trend:`近年趋势：抓语气词做推断是进阶常见考法。`},
+  {id:'L4',cat:'听力模拟',diff:'进阶',point:"It's time 虚拟建议",time:45,kind:'choice',
+   audio:`W: This printer has been jammed again. I've called the technician twice. M: Maybe it's time we replaced it. The repair costs are adding up.`,
+   script:`W: This printer has been jammed again. I've called the technician twice.\nM: Maybe it's time we replaced it. The repair costs are adding up.`,
+   stem:'What does the man imply?',
+   opts:['The technician is unhelpful.','They should buy a new printer.','The printer will be fixed soon.','Repair costs are acceptable.'],ans:1,
+   exp:`"it's time we replaced it" 是虚拟语气表建议，加 "costs are adding up" 暗示该换新打印机。`,
+   trend:`近年频次：It's time 虚拟在听力中稳定出现。`},
+  {id:'L5',cat:'听力模拟',diff:'挑战',point:'If I were you 建议',time:55,kind:'dictation',
+   audio:`The deadline for the report is Friday, but I'm still waiting for the data. If I were you, I'd ask Professor Lee for an extension. He's usually understanding.`,
+   script:`The deadline for the report is Friday, but I'm still waiting for the data.\nIf I were you, I'd ask Professor Lee for an extension.\nHe's usually understanding.`,
+   stem:'听写填空：I\'d ask Professor Lee for an _____.',hint:'名词，意为"延期"',
+   accept:['extension'],
+   exp:`extension 意为"延期"，ask sb. for an extension 即"向某人申请延期"。`,
+   trend:`近年频次：If I were you 建议句近三年 2 次。`},
+  {id:'L6',cat:'听力模拟',diff:'挑战',point:'让步转折后取答案',time:50,kind:'dictation',
+   audio:`I don't think the new policy will reduce traffic. That may be true, but at least the air quality has improved since the bike lanes were introduced.`,
+   script:`I don't think the new policy will reduce traffic.\nThat may be true, but at least the air quality has improved since the bike lanes were introduced.`,
+   stem:'听写填空：At least the air _____ has improved.',hint:'名词，意为"质量"',
+   accept:['quality'],
+   exp:`air quality 意为"空气质量"；but at least 后是说话人真正想强调的内容。`,
+   trend:`近年趋势：让步后转折处出答案，是挑战听力常见套路。`},
+  {id:'L7',cat:'听力模拟',diff:'基础',point:'听写 · 核心名词',time:45,kind:'dictation',
+   audio:`The library will be closed on Monday for maintenance. Please return all books before the end of this week.`,
+   script:`The library will be closed on Monday for maintenance.\nPlease return all books before the end of this week.`,
+   stem:'听写填空：The library will be closed on Monday for _____.',hint:'名词，意为"维护"',
+   accept:['maintenance'],
+   exp:`maintenance 意为"维护、维修"，注意拼写（-ance 结尾）。`,
+   trend:`近年频次：通知类听力高频词。`},
+  {id:'L8',cat:'听力模拟',diff:'进阶',point:'被动语态听辨',time:50,kind:'fill',
+   audio:`The meeting originally scheduled for Tuesday has been postponed to Friday because the manager is away on business.`,
+   script:`The meeting originally scheduled for Tuesday has been postponed to Friday because the manager is away on business.`,
+   stem:'填空：The meeting has been _____ to Friday.',hint:'过去分词，意为"推迟"',
+   accept:['postponed','delayed'],
+   exp:`has been postponed 是现在完成时被动，意为"已被推迟"。`,
+   trend:`近年频次：被动语态在听力中稳定出现。`},
+  {id:'L9',cat:'听力模拟',diff:'进阶',point:'数字与时间',time:50,kind:'fill',
+   audio:`The train to Nanjing leaves at eight fifteen every morning and takes roughly three hours.`,
+   script:`The train to Nanjing leaves at eight fifteen every morning and takes roughly three hours.`,
+   stem:'填空：The train leaves at _____ fifteen every morning.',hint:'数字，8',
+   accept:['eight','8'],
+   exp:`eight fifteen 即 8:15，注意听力中数字的直接抓取。`,
+   trend:`近年频次：数字时间题为听力基础必考。`}
+];
+
+/* ============ 状态与工具 ============ */
+const KEY='cet6_sprint_v2';
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function yday(){const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return String(s||'').toLowerCase().trim().replace(/[\s.,!?;:'"()]+/g,'')}
+let S=load()||{};
+S.total=S.total||0;S.correct=S.correct||0;S.streak=S.streak||0;S.lastDate=S.lastDate||'';
+S.todayCount=S.todayCount||0;S.daily=S.daily||{};S.words=S.words||{};S.wrong=S.wrong||[];
+S.rate=S.rate||0.85;S.showScript=S.showScript===undefined?0:S.showScript;S.wrongFirst=S.wrongFirst===undefined?1:S.wrongFirst;S.goal=S.goal||30;
+S.filterCat=S.filterCat||'全部';S.filterDiff=S.filterDiff||'全部';
+S.deck=Array.isArray(S.deck)&&S.deck.length===BANK.length?S.deck:shuffle(BANK.map((_,i)=>i));
+S.pos=typeof S.pos==='number'&&S.pos>=0&&S.pos<S.deck.length?S.pos:0;
+let Q=null,selected=-1,answered=false,selfScore=null,scriptShown=false;
+
+function upStats(){
+  $('sTotal').textContent=S.total;
+  $('sAcc').textContent=(S.total?Math.round(S.correct/S.total*100):0)+'%';
+  $('sStreak').textContent=S.streak;
+  $('sToday').textContent='今日 '+S.todayCount+' / '+S.goal+' 题';
+}
+function mark(t){return String(t||'').split(/([A-Za-z][A-Za-z'\-]*)/).map(p=>/^[A-Za-z]/.test(p)?'<span class="w" data-w="'+p.toLowerCase().replace(/[^a-z']/g,'')+'">'+p+'</span>':p).join('')}
+function speak(t,rate){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate||S.rate;const vs=window.speechSynthesis.getVoices();const en=vs.find(v=>/^en(-|_)/i.test(v.lang));if(en)u.voice=en;window.speechSynthesis.speak(u)}catch(e){}}
+
+/* ============ 出题 ============ */
+function pickNext(){
+  let useWrong=S.wrongFirst&&S.wrong.length&&Math.random()<0.35;
+  let idx;
+  if(useWrong){
+    const pool=S.wrong.map(id=>BANK.findIndex(q=>q.id===id)).filter(i=>i>=0);
+    idx=pool[Math.floor(Math.random()*pool.length)];
+  }else{
+    S.pos++;
+    if(S.pos>=S.deck.length){S.deck=shuffle(BANK.map((_,i)=>i));S.pos=0}
+    idx=S.deck[S.pos];
+  }
+  const allowed=BANK.filter(q=>(S.filterCat==='全部'||q.cat===S.filterCat)&&(S.filterDiff==='全部'||q.diff===S.filterDiff));
+  if(allowed.length&&!allowed.some(q=>BANK[idx].id===q.id)){
+    idx=BANK.indexOf(allowed[Math.floor(Math.random()*allowed.length)]);
+  }
+  return idx;
+}
+function render(){
+  Q=BANK[pickNext()];selected=-1;answered=false;selfScore=null;scriptShown=!!S.showScript;
+  $('badges').innerHTML='<span class="badge">'+Q.cat+'</span><span class="badge diff-'+Q.diff+'">'+Q.diff+'</span><span class="badge">'+Q.point+'</span><span class="badge time">建议 '+Q.time+' 秒</span>';
+  let body='';
+  if(Q.passage)body+='<div class="passage">'+mark(Q.passage)+'</div>';
+  body+='<div class="stem">'+mark(Q.stem)+'</div>';
+  $('qbody').innerHTML=body;
+  let html='';
+  if(Q.audio){
+    html+='<div class="audio"><button id="playBtn">▶ 播放听力</button><button class="ghost" id="replayBtn">↻ 重播</button><button class="ghost" id="toggleScript">'+(scriptShown?'隐藏原文':'显示原文')+'</button></div>';
+    html+='<div class="passage" id="scriptBox" style="display:'+(scriptShown?'block':'none')+'">'+mark(Q.script||Q.audio)+'</div>';
+  }
+  if(Q.kind==='choice'){
+    html+='<div id="options">'+Q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="key">'+'ABCD'[i]+'.</span> '+mark(o)+'</button>').join('')+'</div>';
+  }else{
+    html+='<textarea class="answerbox" id="answerInput" placeholder="'+(Q.kind==='trans'?'写出你的英文译文…':Q.kind==='writing'?'写出你的改写句子…':'填入你的答案…')+'"></textarea>';
+    if(Q.hint)html+='<div class="hintline">提示：'+Q.hint+'</div>';
+  }
+  $('options').innerHTML=html;
+  $('result').style.display='none';
+  $('submitBtn').style.display='inline-block';$('submitBtn').disabled=(Q.kind==='choice');
+  $('skipBtn').style.display='inline-block';$('nextBtn').style.display='none';
+  $('selfbtns').style.display='none';
+  if(Q.audio){
+    $('playBtn').onclick=()=>speak(Q.audio);
+    $('replayBtn').onclick=()=>speak(Q.audio);
+    $('toggleScript').onclick=()=>{scriptShown=!scriptShown;$('scriptBox').style.display=scriptShown?'block':'none';$('toggleScript').textContent=scriptShown?'隐藏原文':'显示原文';if(scriptShown)speak(Q.audio)};
+  }
+  upStats();save();
+  window.scrollTo(0,0);
+}
+
+/* ============ 点击事件：查词优先 ============ */
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(w){e.preventDefault();showDict(w.dataset.w);return}
+  const opt=e.target.closest('.opt');
+  if(opt&&!answered&&Q&&Q.kind==='choice'){
+    selected=Number(opt.dataset.i);
+    document.querySelectorAll('.opt').forEach((b,i)=>b.classList.toggle('sel',i===selected));
+    $('submitBtn').disabled=false;
+  }
+});
+
+/* ============ 提交与判分 ============ */
+function record(v){
+  const t=dayStr();
+  if(S.lastDate!==t){S.streak=(S.lastDate===yday())?(S.streak||0)+1:1;S.lastDate=t;S.todayCount=0}
+  S.todayCount++;S.total++;S.correct+=v;
+  S.daily[t]=(S.daily[t]||0)+1;
+  if(v<1){if(!S.wrong.includes(Q.id))S.wrong.push(Q.id)}else{S.wrong=S.wrong.filter(x=>x!==Q.id)}
+}
+$('submitBtn').onclick=()=>{
+  if(answered)return;
+  let v=0;
+  if(Q.kind==='choice'){
+    if(selected<0)return;
+    v=selected===Q.ans?1:0;
+    answered=true;
+    document.querySelectorAll('.opt').forEach((b,i)=>{if(i===Q.ans)b.classList.add('right');else if(i===selected)b.classList.add('wrong')});
+    $('resultTitle').textContent=v?'✓ 回答正确':'✗ 回答错误（正确答案：'+'ABCD'[Q.ans]+'）';
+    $('resultTitle').className='rt '+(v?'ok':'no');
+  }else{
+    const val=$('answerInput').value.trim();
+    if(!val){$('answerInput').focus();return}
+    answered=true;
+    if(Q.kind==='fill'||Q.kind==='dictation'){
+      v=Q.accept.some(a=>norm(a)===norm(val))?1:0;
+      $('resultTitle').textContent=v?'✓ 回答正确':'✗ 回答错误（参考答案：'+Q.accept[0]+'）';
+      $('resultTitle').className='rt '+(v?'ok':'no');
+    }else{
+      $('resultTitle').textContent='已记录 · 请对照参考答案自评';
+      $('resultTitle').className='rt ok';
+      $('selfbtns').style.display='flex';
+    }
+  }
+  record(v);
+  $('exp').innerHTML=Q.exp+(Q.kind==='trans'||Q.kind==='writing'?'<div style="margin-top:8px"><span class="tag">参考答案</span>'+mark(Q.ref)+'</div><div style="margin-top:6px"><span class="tag">评分要点</span>'+Q.keys.join('；')+'</div>':'');
+  $('trend').textContent=Q.trend;
+  $('result').style.display='block';
+  $('submitBtn').style.display='none';$('skipBtn').style.display='none';$('nextBtn').style.display='inline-block';
+  upStats();save();
+};
+$('selfbtns').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const v=Number(b.dataset.v);
+  document.querySelectorAll('#selfbtns button').forEach(x=>x.classList.toggle('on',x===b));
+  if(selfScore!==null){S.correct-=selfScore}else{S.total--;S.todayCount--;S.daily[dayStr()]=(S.daily[dayStr()]||1)-1}
+  selfScore=v;S.correct+=v;
+  if(v<1){if(!S.wrong.includes(Q.id))S.wrong.push(Q.id)}else{S.wrong=S.wrong.filter(x=>x!==Q.id)}
+  upStats();save();
+};
+$('nextBtn').onclick=render;
+$('skipBtn').onclick=()=>{S.pos++;if(S.pos>=S.deck.length){S.deck=shuffle(BANK.map((_,i)=>i));S.pos=0}save();render()};
+
+/* ============ 查词面板 ============ */
+let curWord='';
+function showDict(w){
+  curWord=w;
+  $('dWord').textContent=w;
+  const d=DICT[w];
+  $('dMean').textContent=d||'本地词库暂未收录这个词。';
+  $('dPhon').textContent=d?'六级 / 考研高频词':'可以用下方按钮在线查询';
+  $('dExtra').style.display=d?'block':'none';
+  if(d)$('dExtra').textContent=d.split('｜')[1]||'';
+  $('dOnline').href='https://www.youdao.com/result?word='+encodeURIComponent(w)+'&lang=en';
+  const saved=!!S.words[w];
+  $('dSave').textContent=saved?'✓ 已收录':'＋ 生词本';
+  $('dSave').classList.toggle('saved',saved);
+  $('dictModal').classList.add('on');
+  if(!d){
+    fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w))
+      .then(r=>r.ok?r.json():Promise.reject())
+      .then(j=>{if($('dWord').textContent===w&&j&&j[0]){
+        const m=j[0].meanings[0];const def=m&&m.definitions[0];
+        if(def)$('dMean').textContent='[在线释义] '+(m.partOfSpeech||'')+' '+def.definition;
+      }}).catch(()=>{});
+  }
+}
+$('dClose').onclick=()=>$('dictModal').classList.remove('on');
+$('dictModal').onclick=e=>{if(e.target===$('dictModal'))$('dictModal').classList.remove('on')};
+$('dSpeak').onclick=()=>speak(curWord,0.8);
+$('dSave').onclick=()=>{
+  if(S.words[curWord])delete S.words[curWord];else S.words[curWord]={n:0,known:0};
+  save();showDict(curWord);renderWordList();
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dictModal').classList.remove('on')});
+
+/* ============ 视图切换 ============ */
+function switchView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  $('v'+v).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='Words')renderWordList();
+  if(v==='Stats')renderStats();
+  if(v==='Settings')renderSettings();
+}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)switchView(b.dataset.v)};
+
+function renderWordList(){
+  const ks=Object.keys(S.words);
+  $('wordCount').textContent=ks.length+' 词';
+  $('wordList').innerHTML=ks.length?ks.map(k=>'<div class="row"><div><b class="w" data-w="'+k+'">'+k+'</b><div class="mini">'+(DICT[k]||'在线词').split('｜')[0].slice(0,42)+'</div></div><button class="act ghost" style="flex:0 0 auto;padding:7px 12px" data-del="'+k+'">移除</button></div>').join(''):'<div class="empty">还没有生词<br>练题时点一下不认识的单词，就会收进这里</div>';
+}
+$('wordList').onclick=e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){delete S.words[d.dataset.del];save();renderWordList()}
+};
+$('clearWords').onclick=()=>{if(confirm('清空生词本？')){S.words={};save();renderWordList()}};
+
+function renderStats(){
+  const by={};
+  BANK.forEach(q=>{by[q.cat]=by[q.cat]||{t:0,c:0}});
+  S.wrong.forEach(id=>{});
+  let html='<div class="row"><span>累计做题</span><b>'+S.total+' 题</b></div>';
+  html+='<div class="row"><span>总正确率</span><b>'+(S.total?Math.round(S.correct/S.total*100):0)+'%</b></div>';
+  html+='<div class="row"><span>连续打卡</span><b>'+S.streak+' 天</b></div>';
+  html+='<div class="row"><span>生词本</span><b>'+Object.keys(S.words).length+' 词</b></div>';
+  $('statRows').innerHTML=html;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dayStr(d))}
+  const mx=Math.max(1,...days.map(d=>S.daily[d]||0));
+  $('heat').innerHTML=days.map(d=>'<div><div class="col"><i style="height:'+Math.max(2,(S.daily[d]||0)/mx*56)+'px"></i></div>'+d.slice(8)+'</div>').join('');
+  $('wrongCount').textContent=S.wrong.length+' 题';
+  $('wrongList').innerHTML=S.wrong.length?S.wrong.slice(0,30).map(id=>{const q=BANK.find(x=>x.id===id);return q?'<div class="row"><div><b>'+q.cat+'</b> · '+q.point+'</div><button class="act ghost" style="flex:0 0 auto;padding:7px 12px" data-re="'+id+'">重练</button></div>':''}).join(''):'<div class="empty">错题本为空，继续保持</div>';
+}
+$('wrongList').onclick=e=>{const b=e.target.closest('[data-re]');if(b){const i=BANK.findIndex(q=>q.id===b.dataset.re);if(i>=0){S.pos=i-1;S.deck[i]=i;save();switchView('Practice');render()}}};
+$('practiceWrong').onclick=()=>{if(!S.wrong.length){alert('错题本还是空的');return}S.pos=BANK.findIndex(q=>q.id===S.wrong[0]);save();switchView('Practice');render()};
+$('clearWrong').onclick=()=>{if(confirm('清空错题本？')){S.wrong=[];save();renderStats()}};
+
+function renderSettings(){
+  [['segRate','rate'],['segScript','showScript'],['segWrong','wrongFirst'],['segGoal','goal']].forEach(([id,key])=>{
+    document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',Number(b.dataset.v)===S[key]));
+  });
+}
+[['segRate','rate'],['segScript','showScript'],['segWrong','wrongFirst'],['segGoal','goal']].forEach(([id,key])=>{
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=Number(b.dataset.v);save();renderSettings();if(key==='rate')speak('This is the new speed.',S.rate)};
+});
+$('resetAll').onclick=()=>{if(confirm('清空所有本地记录（做题、打卡、生词、错题）？')){localStorage.removeItem(KEY);location.reload()}};
+
+/* ============ 筛选 ============ */
+const cats=['全部','词汇','语法','阅读','翻译','写作','听力模拟'];
+const diffs=['全部','基础','进阶','挑战'];
+$('filters').innerHTML='<div style="display:flex;gap:5px;flex-wrap:wrap;width:100%">'+cats.map(c=>'<span class="chip'+(S.filterCat===c?' on':'')+'" data-cat="'+c+'">'+c+'</span>').join('')+'</div><div style="display:flex;gap:5px;width:100%">'+diffs.map(d=>'<span class="chip'+(S.filterDiff===d?' on':'')+'" data-diff="'+d+'">'+d+'</span>').join('')+'</div>';
+$('filters').onclick=e=>{
+  const c=e.target.closest('[data-cat]'),d=e.target.closest('[data-diff]');
+  if(c)S.filterCat=c.dataset.cat;if(d)S.filterDiff=d.dataset.diff;
+  save();
+  document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.cat===S.filterCat||x.dataset.diff===S.filterDiff));
+  render();
+};
+
+upStats();render();
+</script>
+</body>
+</html>
